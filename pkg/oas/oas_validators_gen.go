@@ -22,7 +22,8 @@ func (s AccStatusChange) Validate() error {
 		return errors.Errorf("invalid value: %v", s)
 	}
 }
-func (s Account) Validate() error {
+
+func (s *Account) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.GetMethods == nil {
@@ -40,7 +41,8 @@ func (s Account) Validate() error {
 	}
 	return nil
 }
-func (s AccountEvent) Validate() error {
+
+func (s *AccountEvent) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Actions == nil {
@@ -75,7 +77,8 @@ func (s AccountEvent) Validate() error {
 	}
 	return nil
 }
-func (s AccountEvents) Validate() error {
+
+func (s *AccountEvents) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Events == nil {
@@ -110,7 +113,8 @@ func (s AccountEvents) Validate() error {
 	}
 	return nil
 }
-func (s AccountStaking) Validate() error {
+
+func (s *AccountStaking) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Pools == nil {
@@ -128,6 +132,7 @@ func (s AccountStaking) Validate() error {
 	}
 	return nil
 }
+
 func (s AccountStatus) Validate() error {
 	switch s {
 	case "nonexist":
@@ -142,7 +147,8 @@ func (s AccountStatus) Validate() error {
 		return errors.Errorf("invalid value: %v", s)
 	}
 }
-func (s Accounts) Validate() error {
+
+func (s *Accounts) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Accounts == nil {
@@ -177,7 +183,8 @@ func (s Accounts) Validate() error {
 	}
 	return nil
 }
-func (s Action) Validate() error {
+
+func (s *Action) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := s.Type.Validate(); err != nil {
@@ -202,9 +209,9 @@ func (s Action) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.TonTransfer.Set {
+		if value, ok := s.TonTransfer.Get(); ok {
 			if err := func() error {
-				if err := s.TonTransfer.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -220,9 +227,9 @@ func (s Action) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.ContractDeploy.Set {
+		if value, ok := s.ContractDeploy.Get(); ok {
 			if err := func() error {
-				if err := s.ContractDeploy.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -238,9 +245,9 @@ func (s Action) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.JettonTransfer.Set {
+		if value, ok := s.JettonTransfer.Get(); ok {
 			if err := func() error {
-				if err := s.JettonTransfer.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -256,9 +263,9 @@ func (s Action) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.NftItemTransfer.Set {
+		if value, ok := s.NftItemTransfer.Get(); ok {
 			if err := func() error {
-				if err := s.NftItemTransfer.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -274,9 +281,9 @@ func (s Action) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.AuctionBid.Set {
+		if value, ok := s.AuctionBid.Get(); ok {
 			if err := func() error {
-				if err := s.AuctionBid.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -292,9 +299,9 @@ func (s Action) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.NftPurchase.Set {
+		if value, ok := s.NftPurchase.Get(); ok {
 			if err := func() error {
-				if err := s.NftPurchase.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -310,9 +317,9 @@ func (s Action) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.JettonSwap.Set {
+		if value, ok := s.JettonSwap.Get(); ok {
 			if err := func() error {
-				if err := s.JettonSwap.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -328,9 +335,9 @@ func (s Action) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.SmartContractExec.Set {
+		if value, ok := s.SmartContractExec.Get(); ok {
 			if err := func() error {
-				if err := s.SmartContractExec.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -361,7 +368,8 @@ func (s Action) Validate() error {
 	}
 	return nil
 }
-func (s ActionSimplePreview) Validate() error {
+
+func (s *ActionSimplePreview) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Accounts == nil {
@@ -379,6 +387,7 @@ func (s ActionSimplePreview) Validate() error {
 	}
 	return nil
 }
+
 func (s ActionStatus) Validate() error {
 	switch s {
 	case "ok":
@@ -389,6 +398,7 @@ func (s ActionStatus) Validate() error {
 		return errors.Errorf("invalid value: %v", s)
 	}
 }
+
 func (s ActionType) Validate() error {
 	switch s {
 	case "TonTransfer":
@@ -421,7 +431,8 @@ func (s ActionType) Validate() error {
 		return errors.Errorf("invalid value: %v", s)
 	}
 }
-func (s ApyHistory) Validate() error {
+
+func (s *ApyHistory) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := (validate.Float{}).Validate(float64(s.Apy)); err != nil {
@@ -439,7 +450,8 @@ func (s ApyHistory) Validate() error {
 	}
 	return nil
 }
-func (s AuctionBidAction) Validate() error {
+
+func (s *AuctionBidAction) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := s.AuctionType.Validate(); err != nil {
@@ -453,9 +465,9 @@ func (s AuctionBidAction) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.Nft.Set {
+		if value, ok := s.Nft.Get(); ok {
 			if err := func() error {
-				if err := s.Nft.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -475,6 +487,7 @@ func (s AuctionBidAction) Validate() error {
 	}
 	return nil
 }
+
 func (s AuctionBidActionAuctionType) Validate() error {
 	switch s {
 	case "DNS.ton":
@@ -489,7 +502,8 @@ func (s AuctionBidActionAuctionType) Validate() error {
 		return errors.Errorf("invalid value: %v", s)
 	}
 }
-func (s Auctions) Validate() error {
+
+func (s *Auctions) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Data == nil {
@@ -507,7 +521,8 @@ func (s Auctions) Validate() error {
 	}
 	return nil
 }
-func (s Block) Validate() error {
+
+func (s *Block) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.PrevRefs == nil {
@@ -525,6 +540,7 @@ func (s Block) Validate() error {
 	}
 	return nil
 }
+
 func (s BouncePhaseType) Validate() error {
 	switch s {
 	case "TrPhaseBounceNegfunds":
@@ -537,12 +553,13 @@ func (s BouncePhaseType) Validate() error {
 		return errors.Errorf("invalid value: %v", s)
 	}
 }
-func (s ComputePhase) Validate() error {
+
+func (s *ComputePhase) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
-		if s.SkipReason.Set {
+		if value, ok := s.SkipReason.Get(); ok {
 			if err := func() error {
-				if err := s.SkipReason.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -562,6 +579,7 @@ func (s ComputePhase) Validate() error {
 	}
 	return nil
 }
+
 func (s ComputeSkipReason) Validate() error {
 	switch s {
 	case "cskip_no_state":
@@ -574,12 +592,13 @@ func (s ComputeSkipReason) Validate() error {
 		return errors.Errorf("invalid value: %v", s)
 	}
 }
-func (s Config) Validate() error {
+
+func (s *Config) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
-		if s.R32.Set {
+		if value, ok := s.R32.Get(); ok {
 			if err := func() error {
-				if err := s.R32.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -595,9 +614,9 @@ func (s Config) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.R33.Set {
+		if value, ok := s.R33.Get(); ok {
 			if err := func() error {
-				if err := s.R33.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -613,9 +632,9 @@ func (s Config) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.R34.Set {
+		if value, ok := s.R34.Get(); ok {
 			if err := func() error {
-				if err := s.R34.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -631,9 +650,9 @@ func (s Config) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.R35.Set {
+		if value, ok := s.R35.Get(); ok {
 			if err := func() error {
-				if err := s.R35.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -649,9 +668,9 @@ func (s Config) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.R36.Set {
+		if value, ok := s.R36.Get(); ok {
 			if err := func() error {
-				if err := s.R36.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -667,9 +686,9 @@ func (s Config) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.R37.Set {
+		if value, ok := s.R37.Get(); ok {
 			if err := func() error {
-				if err := s.R37.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -689,7 +708,8 @@ func (s Config) Validate() error {
 	}
 	return nil
 }
-func (s ContractDeployAction) Validate() error {
+
+func (s *ContractDeployAction) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Interfaces == nil {
@@ -707,7 +727,8 @@ func (s ContractDeployAction) Validate() error {
 	}
 	return nil
 }
-func (s DnsExpiring) Validate() error {
+
+func (s *DnsExpiring) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Items == nil {
@@ -742,12 +763,13 @@ func (s DnsExpiring) Validate() error {
 	}
 	return nil
 }
-func (s DnsExpiringItemsItem) Validate() error {
+
+func (s *DnsExpiringItemsItem) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
-		if s.DNSItem.Set {
+		if value, ok := s.DNSItem.Get(); ok {
 			if err := func() error {
-				if err := s.DNSItem.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -767,12 +789,13 @@ func (s DnsExpiringItemsItem) Validate() error {
 	}
 	return nil
 }
-func (s DnsRecord) Validate() error {
+
+func (s *DnsRecord) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
-		if s.Wallet.Set {
+		if value, ok := s.Wallet.Get(); ok {
 			if err := func() error {
-				if err := s.Wallet.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -803,7 +826,8 @@ func (s DnsRecord) Validate() error {
 	}
 	return nil
 }
-func (s DomainBids) Validate() error {
+
+func (s *DomainBids) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Data == nil {
@@ -821,12 +845,13 @@ func (s DomainBids) Validate() error {
 	}
 	return nil
 }
-func (s DomainInfo) Validate() error {
+
+func (s *DomainInfo) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
-		if s.Item.Set {
+		if value, ok := s.Item.Get(); ok {
 			if err := func() error {
-				if err := s.Item.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -846,7 +871,8 @@ func (s DomainInfo) Validate() error {
 	}
 	return nil
 }
-func (s DomainNames) Validate() error {
+
+func (s *DomainNames) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Domains == nil {
@@ -864,7 +890,8 @@ func (s DomainNames) Validate() error {
 	}
 	return nil
 }
-func (s Event) Validate() error {
+
+func (s *Event) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Actions == nil {
@@ -910,7 +937,8 @@ func (s Event) Validate() error {
 	}
 	return nil
 }
-func (s FoundAccounts) Validate() error {
+
+func (s *FoundAccounts) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Addresses == nil {
@@ -928,7 +956,8 @@ func (s FoundAccounts) Validate() error {
 	}
 	return nil
 }
-func (s GetAccountsReq) Validate() error {
+
+func (s *GetAccountsReq) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.AccountIds == nil {
@@ -946,7 +975,8 @@ func (s GetAccountsReq) Validate() error {
 	}
 	return nil
 }
-func (s GetBlockProofLiteServerOK) Validate() error {
+
+func (s *GetBlockProofLiteServerOK) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Steps == nil {
@@ -981,7 +1011,8 @@ func (s GetBlockProofLiteServerOK) Validate() error {
 	}
 	return nil
 }
-func (s GetBlockProofLiteServerOKStepsItem) Validate() error {
+
+func (s *GetBlockProofLiteServerOKStepsItem) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := s.LiteServerBlockLinkForward.Validate(); err != nil {
@@ -999,7 +1030,8 @@ func (s GetBlockProofLiteServerOKStepsItem) Validate() error {
 	}
 	return nil
 }
-func (s GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForward) Validate() error {
+
+func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForward) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := s.Signatures.Validate(); err != nil {
@@ -1017,7 +1049,8 @@ func (s GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForward) Validate()
 	}
 	return nil
 }
-func (s GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForwardSignatures) Validate() error {
+
+func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForwardSignatures) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Signatures == nil {
@@ -1035,7 +1068,8 @@ func (s GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForwardSignatures) 
 	}
 	return nil
 }
-func (s GetListBlockTransactionsLiteServerOK) Validate() error {
+
+func (s *GetListBlockTransactionsLiteServerOK) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Ids == nil {
@@ -1053,7 +1087,8 @@ func (s GetListBlockTransactionsLiteServerOK) Validate() error {
 	}
 	return nil
 }
-func (s GetNftItemsByAddressesReq) Validate() error {
+
+func (s *GetNftItemsByAddressesReq) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.AccountIds == nil {
@@ -1071,7 +1106,8 @@ func (s GetNftItemsByAddressesReq) Validate() error {
 	}
 	return nil
 }
-func (s GetShardBlockProofLiteServerOK) Validate() error {
+
+func (s *GetShardBlockProofLiteServerOK) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Links == nil {
@@ -1089,7 +1125,8 @@ func (s GetShardBlockProofLiteServerOK) Validate() error {
 	}
 	return nil
 }
-func (s GetStorageProvidersOK) Validate() error {
+
+func (s *GetStorageProvidersOK) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Providers == nil {
@@ -1107,7 +1144,8 @@ func (s GetStorageProvidersOK) Validate() error {
 	}
 	return nil
 }
-func (s GetTransactionsLiteServerOK) Validate() error {
+
+func (s *GetTransactionsLiteServerOK) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Ids == nil {
@@ -1125,7 +1163,8 @@ func (s GetTransactionsLiteServerOK) Validate() error {
 	}
 	return nil
 }
-func (s JettonBalance) Validate() error {
+
+func (s *JettonBalance) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := s.Jetton.Validate(); err != nil {
@@ -1143,7 +1182,8 @@ func (s JettonBalance) Validate() error {
 	}
 	return nil
 }
-func (s JettonInfo) Validate() error {
+
+func (s *JettonInfo) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := s.Verification.Validate(); err != nil {
@@ -1161,7 +1201,8 @@ func (s JettonInfo) Validate() error {
 	}
 	return nil
 }
-func (s JettonPreview) Validate() error {
+
+func (s *JettonPreview) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := s.Verification.Validate(); err != nil {
@@ -1179,7 +1220,8 @@ func (s JettonPreview) Validate() error {
 	}
 	return nil
 }
-func (s JettonQuantity) Validate() error {
+
+func (s *JettonQuantity) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := s.Jetton.Validate(); err != nil {
@@ -1197,7 +1239,8 @@ func (s JettonQuantity) Validate() error {
 	}
 	return nil
 }
-func (s JettonSwapAction) Validate() error {
+
+func (s *JettonSwapAction) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := s.Dex.Validate(); err != nil {
@@ -1237,6 +1280,7 @@ func (s JettonSwapAction) Validate() error {
 	}
 	return nil
 }
+
 func (s JettonSwapActionDex) Validate() error {
 	switch s {
 	case "stonfi":
@@ -1247,12 +1291,13 @@ func (s JettonSwapActionDex) Validate() error {
 		return errors.Errorf("invalid value: %v", s)
 	}
 }
-func (s JettonTransferAction) Validate() error {
+
+func (s *JettonTransferAction) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
-		if s.Refund.Set {
+		if value, ok := s.Refund.Get(); ok {
 			if err := func() error {
-				if err := s.Refund.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -1283,6 +1328,7 @@ func (s JettonTransferAction) Validate() error {
 	}
 	return nil
 }
+
 func (s JettonVerificationType) Validate() error {
 	switch s {
 	case "whitelist":
@@ -1295,7 +1341,8 @@ func (s JettonVerificationType) Validate() error {
 		return errors.Errorf("invalid value: %v", s)
 	}
 }
-func (s Jettons) Validate() error {
+
+func (s *Jettons) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Jettons == nil {
@@ -1330,7 +1377,8 @@ func (s Jettons) Validate() error {
 	}
 	return nil
 }
-func (s JettonsBalances) Validate() error {
+
+func (s *JettonsBalances) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Balances == nil {
@@ -1365,7 +1413,8 @@ func (s JettonsBalances) Validate() error {
 	}
 	return nil
 }
-func (s MessageConsequences) Validate() error {
+
+func (s *MessageConsequences) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := s.Trace.Validate(); err != nil {
@@ -1405,7 +1454,8 @@ func (s MessageConsequences) Validate() error {
 	}
 	return nil
 }
-func (s MethodExecutionResult) Validate() error {
+
+func (s *MethodExecutionResult) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Stack == nil {
@@ -1440,7 +1490,8 @@ func (s MethodExecutionResult) Validate() error {
 	}
 	return nil
 }
-func (s NftCollections) Validate() error {
+
+func (s *NftCollections) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.NftCollections == nil {
@@ -1458,7 +1509,8 @@ func (s NftCollections) Validate() error {
 	}
 	return nil
 }
-func (s NftItem) Validate() error {
+
+func (s *NftItem) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.ApprovedBy == nil {
@@ -1493,6 +1545,7 @@ func (s NftItem) Validate() error {
 	}
 	return nil
 }
+
 func (s NftItemApprovedByItem) Validate() error {
 	switch s {
 	case "getgems":
@@ -1503,12 +1556,13 @@ func (s NftItemApprovedByItem) Validate() error {
 		return errors.Errorf("invalid value: %v", s)
 	}
 }
-func (s NftItemTransferAction) Validate() error {
+
+func (s *NftItemTransferAction) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
-		if s.Refund.Set {
+		if value, ok := s.Refund.Get(); ok {
 			if err := func() error {
-				if err := s.Refund.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -1528,7 +1582,8 @@ func (s NftItemTransferAction) Validate() error {
 	}
 	return nil
 }
-func (s NftItems) Validate() error {
+
+func (s *NftItems) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.NftItems == nil {
@@ -1563,7 +1618,8 @@ func (s NftItems) Validate() error {
 	}
 	return nil
 }
-func (s NftPurchaseAction) Validate() error {
+
+func (s *NftPurchaseAction) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := s.AuctionType.Validate(); err != nil {
@@ -1592,6 +1648,7 @@ func (s NftPurchaseAction) Validate() error {
 	}
 	return nil
 }
+
 func (s NftPurchaseActionAuctionType) Validate() error {
 	switch s {
 	case "DNS.tg":
@@ -1605,7 +1662,7 @@ func (s NftPurchaseActionAuctionType) Validate() error {
 	}
 }
 
-func (s PoolInfo) Validate() error {
+func (s *PoolInfo) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := s.Implementation.Validate(); err != nil {
@@ -1634,6 +1691,7 @@ func (s PoolInfo) Validate() error {
 	}
 	return nil
 }
+
 func (s PoolInfoImplementation) Validate() error {
 	switch s {
 	case "whales":
@@ -1646,7 +1704,8 @@ func (s PoolInfoImplementation) Validate() error {
 		return errors.Errorf("invalid value: %v", s)
 	}
 }
-func (s Refund) Validate() error {
+
+func (s *Refund) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := s.Type.Validate(); err != nil {
@@ -1664,6 +1723,7 @@ func (s Refund) Validate() error {
 	}
 	return nil
 }
+
 func (s RefundType) Validate() error {
 	switch s {
 	case "DNS.ton":
@@ -1676,7 +1736,8 @@ func (s RefundType) Validate() error {
 		return errors.Errorf("invalid value: %v", s)
 	}
 }
-func (s Risk) Validate() error {
+
+func (s *Risk) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Jettons == nil {
@@ -1739,12 +1800,13 @@ func (s Risk) Validate() error {
 	}
 	return nil
 }
-func (s SmartContractAction) Validate() error {
+
+func (s *SmartContractAction) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
-		if s.Refund.Set {
+		if value, ok := s.Refund.Get(); ok {
 			if err := func() error {
-				if err := s.Refund.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -1764,7 +1826,8 @@ func (s SmartContractAction) Validate() error {
 	}
 	return nil
 }
-func (s StakingPoolHistoryOK) Validate() error {
+
+func (s *StakingPoolHistoryOK) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Apy == nil {
@@ -1799,7 +1862,8 @@ func (s StakingPoolHistoryOK) Validate() error {
 	}
 	return nil
 }
-func (s StakingPoolInfoOK) Validate() error {
+
+func (s *StakingPoolInfoOK) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := s.Pool.Validate(); err != nil {
@@ -1817,7 +1881,8 @@ func (s StakingPoolInfoOK) Validate() error {
 	}
 	return nil
 }
-func (s StakingPoolsOK) Validate() error {
+
+func (s *StakingPoolsOK) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Pools == nil {
@@ -1852,7 +1917,8 @@ func (s StakingPoolsOK) Validate() error {
 	}
 	return nil
 }
-func (s StoragePhase) Validate() error {
+
+func (s *StoragePhase) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := s.StatusChange.Validate(); err != nil {
@@ -1870,7 +1936,8 @@ func (s StoragePhase) Validate() error {
 	}
 	return nil
 }
-func (s Subscriptions) Validate() error {
+
+func (s *Subscriptions) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Subscriptions == nil {
@@ -1888,12 +1955,13 @@ func (s Subscriptions) Validate() error {
 	}
 	return nil
 }
-func (s TonTransferAction) Validate() error {
+
+func (s *TonTransferAction) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
-		if s.Refund.Set {
+		if value, ok := s.Refund.Get(); ok {
 			if err := func() error {
-				if err := s.Refund.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -1913,7 +1981,8 @@ func (s TonTransferAction) Validate() error {
 	}
 	return nil
 }
-func (s Trace) Validate() error {
+
+func (s *Trace) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := s.Transaction.Validate(); err != nil {
@@ -1967,7 +2036,8 @@ func (s Trace) Validate() error {
 	}
 	return nil
 }
-func (s TraceIds) Validate() error {
+
+func (s *TraceIds) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Traces == nil {
@@ -1985,7 +2055,8 @@ func (s TraceIds) Validate() error {
 	}
 	return nil
 }
-func (s Transaction) Validate() error {
+
+func (s *Transaction) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := s.OrigStatus.Validate(); err != nil {
@@ -2032,9 +2103,9 @@ func (s Transaction) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.ComputePhase.Set {
+		if value, ok := s.ComputePhase.Get(); ok {
 			if err := func() error {
-				if err := s.ComputePhase.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -2050,9 +2121,9 @@ func (s Transaction) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.StoragePhase.Set {
+		if value, ok := s.StoragePhase.Get(); ok {
 			if err := func() error {
-				if err := s.StoragePhase.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -2068,9 +2139,9 @@ func (s Transaction) Validate() error {
 		})
 	}
 	if err := func() error {
-		if s.BouncePhase.Set {
+		if value, ok := s.BouncePhase.Get(); ok {
 			if err := func() error {
-				if err := s.BouncePhase.Value.Validate(); err != nil {
+				if err := value.Validate(); err != nil {
 					return err
 				}
 				return nil
@@ -2090,6 +2161,7 @@ func (s Transaction) Validate() error {
 	}
 	return nil
 }
+
 func (s TransactionType) Validate() error {
 	switch s {
 	case "TransOrd":
@@ -2110,7 +2182,8 @@ func (s TransactionType) Validate() error {
 		return errors.Errorf("invalid value: %v", s)
 	}
 }
-func (s Transactions) Validate() error {
+
+func (s *Transactions) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Transactions == nil {
@@ -2145,7 +2218,8 @@ func (s Transactions) Validate() error {
 	}
 	return nil
 }
-func (s TvmStackRecord) Validate() error {
+
+func (s *TvmStackRecord) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if err := s.Type.Validate(); err != nil {
@@ -2188,6 +2262,7 @@ func (s TvmStackRecord) Validate() error {
 	}
 	return nil
 }
+
 func (s TvmStackRecordType) Validate() error {
 	switch s {
 	case "cell":
@@ -2204,7 +2279,8 @@ func (s TvmStackRecordType) Validate() error {
 		return errors.Errorf("invalid value: %v", s)
 	}
 }
-func (s Validators) Validate() error {
+
+func (s *Validators) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Validators == nil {
@@ -2222,7 +2298,8 @@ func (s Validators) Validate() error {
 	}
 	return nil
 }
-func (s ValidatorsSet) Validate() error {
+
+func (s *ValidatorsSet) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.List == nil {
@@ -2240,7 +2317,8 @@ func (s ValidatorsSet) Validate() error {
 	}
 	return nil
 }
-func (s WalletDNS) Validate() error {
+
+func (s *WalletDNS) Validate() error {
 	var failures []validate.FieldError
 	if err := func() error {
 		if s.Names == nil {

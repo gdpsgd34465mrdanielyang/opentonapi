@@ -55,31 +55,27 @@ func (s *AccStatusChange) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s Account) Encode(e *jx.Encoder) {
+func (s *Account) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s Account) encodeFields(e *jx.Encoder) {
+func (s *Account) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("address")
 		e.Str(s.Address)
 	}
 	{
-
 		e.FieldStart("balance")
 		e.Int64(s.Balance)
 	}
 	{
-
 		e.FieldStart("last_activity")
 		e.Int64(s.LastActivity)
 	}
 	{
-
 		e.FieldStart("status")
 		e.Str(s.Status)
 	}
@@ -118,7 +114,6 @@ func (s Account) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		e.FieldStart("get_methods")
 		e.ArrStart()
 		for _, elem := range s.GetMethods {
@@ -322,7 +317,7 @@ func (s *Account) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Account) MarshalJSON() ([]byte, error) {
+func (s *Account) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -335,16 +330,15 @@ func (s *Account) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s AccountAddress) Encode(e *jx.Encoder) {
+func (s *AccountAddress) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s AccountAddress) encodeFields(e *jx.Encoder) {
+func (s *AccountAddress) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("address")
 		e.Str(s.Address)
 	}
@@ -355,7 +349,6 @@ func (s AccountAddress) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		e.FieldStart("is_scam")
 		e.Bool(s.IsScam)
 	}
@@ -471,7 +464,7 @@ func (s *AccountAddress) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s AccountAddress) MarshalJSON() ([]byte, error) {
+func (s *AccountAddress) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -484,31 +477,27 @@ func (s *AccountAddress) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s AccountEvent) Encode(e *jx.Encoder) {
+func (s *AccountEvent) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s AccountEvent) encodeFields(e *jx.Encoder) {
+func (s *AccountEvent) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("event_id")
 		e.Str(s.EventID)
 	}
 	{
-
 		e.FieldStart("account")
 		s.Account.Encode(e)
 	}
 	{
-
 		e.FieldStart("timestamp")
 		e.Int64(s.Timestamp)
 	}
 	{
-
 		e.FieldStart("actions")
 		e.ArrStart()
 		for _, elem := range s.Actions {
@@ -517,22 +506,18 @@ func (s AccountEvent) encodeFields(e *jx.Encoder) {
 		e.ArrEnd()
 	}
 	{
-
 		e.FieldStart("is_scam")
 		e.Bool(s.IsScam)
 	}
 	{
-
 		e.FieldStart("lt")
 		e.Int64(s.Lt)
 	}
 	{
-
 		e.FieldStart("in_progress")
 		e.Bool(s.InProgress)
 	}
 	{
-
 		e.FieldStart("extra")
 		e.Int64(s.Extra)
 	}
@@ -702,7 +687,7 @@ func (s *AccountEvent) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s AccountEvent) MarshalJSON() ([]byte, error) {
+func (s *AccountEvent) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -715,16 +700,15 @@ func (s *AccountEvent) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s AccountEvents) Encode(e *jx.Encoder) {
+func (s *AccountEvents) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s AccountEvents) encodeFields(e *jx.Encoder) {
+func (s *AccountEvents) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("events")
 		e.ArrStart()
 		for _, elem := range s.Events {
@@ -733,7 +717,6 @@ func (s AccountEvents) encodeFields(e *jx.Encoder) {
 		e.ArrEnd()
 	}
 	{
-
 		e.FieldStart("next_from")
 		e.Int64(s.NextFrom)
 	}
@@ -827,7 +810,7 @@ func (s *AccountEvents) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s AccountEvents) MarshalJSON() ([]byte, error) {
+func (s *AccountEvents) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -840,21 +823,19 @@ func (s *AccountEvents) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s AccountInfoByStateInit) Encode(e *jx.Encoder) {
+func (s *AccountInfoByStateInit) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s AccountInfoByStateInit) encodeFields(e *jx.Encoder) {
+func (s *AccountInfoByStateInit) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("public_key")
 		e.Str(s.PublicKey)
 	}
 	{
-
 		e.FieldStart("address")
 		e.Str(s.Address)
 	}
@@ -942,7 +923,7 @@ func (s *AccountInfoByStateInit) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s AccountInfoByStateInit) MarshalJSON() ([]byte, error) {
+func (s *AccountInfoByStateInit) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -955,16 +936,15 @@ func (s *AccountInfoByStateInit) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s AccountStaking) Encode(e *jx.Encoder) {
+func (s *AccountStaking) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s AccountStaking) encodeFields(e *jx.Encoder) {
+func (s *AccountStaking) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("pools")
 		e.ArrStart()
 		for _, elem := range s.Pools {
@@ -1049,7 +1029,7 @@ func (s *AccountStaking) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s AccountStaking) MarshalJSON() ([]byte, error) {
+func (s *AccountStaking) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -1062,36 +1042,31 @@ func (s *AccountStaking) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s AccountStakingInfo) Encode(e *jx.Encoder) {
+func (s *AccountStakingInfo) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s AccountStakingInfo) encodeFields(e *jx.Encoder) {
+func (s *AccountStakingInfo) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("pool")
 		e.Str(s.Pool)
 	}
 	{
-
 		e.FieldStart("amount")
 		e.Int64(s.Amount)
 	}
 	{
-
 		e.FieldStart("pending_deposit")
 		e.Int64(s.PendingDeposit)
 	}
 	{
-
 		e.FieldStart("pending_withdraw")
 		e.Int64(s.PendingWithdraw)
 	}
 	{
-
 		e.FieldStart("ready_withdraw")
 		e.Int64(s.ReadyWithdraw)
 	}
@@ -1218,7 +1193,7 @@ func (s *AccountStakingInfo) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s AccountStakingInfo) MarshalJSON() ([]byte, error) {
+func (s *AccountStakingInfo) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -1275,36 +1250,31 @@ func (s *AccountStatus) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s AccountStorageInfo) Encode(e *jx.Encoder) {
+func (s *AccountStorageInfo) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s AccountStorageInfo) encodeFields(e *jx.Encoder) {
+func (s *AccountStorageInfo) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("used_cells")
 		e.Int64(s.UsedCells)
 	}
 	{
-
 		e.FieldStart("used_bits")
 		e.Int64(s.UsedBits)
 	}
 	{
-
 		e.FieldStart("used_public_cells")
 		e.Int64(s.UsedPublicCells)
 	}
 	{
-
 		e.FieldStart("last_paid")
 		e.Int64(s.LastPaid)
 	}
 	{
-
 		e.FieldStart("due_payment")
 		e.Int64(s.DuePayment)
 	}
@@ -1431,7 +1401,7 @@ func (s *AccountStorageInfo) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s AccountStorageInfo) MarshalJSON() ([]byte, error) {
+func (s *AccountStorageInfo) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -1444,16 +1414,15 @@ func (s *AccountStorageInfo) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s Accounts) Encode(e *jx.Encoder) {
+func (s *Accounts) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s Accounts) encodeFields(e *jx.Encoder) {
+func (s *Accounts) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("accounts")
 		e.ArrStart()
 		for _, elem := range s.Accounts {
@@ -1538,7 +1507,7 @@ func (s *Accounts) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Accounts) MarshalJSON() ([]byte, error) {
+func (s *Accounts) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -1551,21 +1520,19 @@ func (s *Accounts) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s Action) Encode(e *jx.Encoder) {
+func (s *Action) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s Action) encodeFields(e *jx.Encoder) {
+func (s *Action) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("type")
 		s.Type.Encode(e)
 	}
 	{
-
 		e.FieldStart("status")
 		s.Status.Encode(e)
 	}
@@ -1642,7 +1609,6 @@ func (s Action) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		e.FieldStart("simple_preview")
 		s.SimplePreview.Encode(e)
 	}
@@ -1870,7 +1836,7 @@ func (s *Action) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Action) MarshalJSON() ([]byte, error) {
+func (s *Action) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -1883,36 +1849,31 @@ func (s *Action) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s ActionPhase) Encode(e *jx.Encoder) {
+func (s *ActionPhase) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s ActionPhase) encodeFields(e *jx.Encoder) {
+func (s *ActionPhase) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("success")
 		e.Bool(s.Success)
 	}
 	{
-
 		e.FieldStart("total_actions")
 		e.Int32(s.TotalActions)
 	}
 	{
-
 		e.FieldStart("skipped_actions")
 		e.Int32(s.SkippedActions)
 	}
 	{
-
 		e.FieldStart("fwd_fees")
 		e.Int64(s.FwdFees)
 	}
 	{
-
 		e.FieldStart("total_fees")
 		e.Int64(s.TotalFees)
 	}
@@ -2039,7 +2000,7 @@ func (s *ActionPhase) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s ActionPhase) MarshalJSON() ([]byte, error) {
+func (s *ActionPhase) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -2052,21 +2013,19 @@ func (s *ActionPhase) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s ActionSimplePreview) Encode(e *jx.Encoder) {
+func (s *ActionSimplePreview) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s ActionSimplePreview) encodeFields(e *jx.Encoder) {
+func (s *ActionSimplePreview) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("name")
 		e.Str(s.Name)
 	}
 	{
-
 		e.FieldStart("description")
 		e.Str(s.Description)
 	}
@@ -2089,7 +2048,6 @@ func (s ActionSimplePreview) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		e.FieldStart("accounts")
 		e.ArrStart()
 		for _, elem := range s.Accounts {
@@ -2233,7 +2191,7 @@ func (s *ActionSimplePreview) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s ActionSimplePreview) MarshalJSON() ([]byte, error) {
+func (s *ActionSimplePreview) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -2348,21 +2306,19 @@ func (s *ActionType) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s ApyHistory) Encode(e *jx.Encoder) {
+func (s *ApyHistory) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s ApyHistory) encodeFields(e *jx.Encoder) {
+func (s *ApyHistory) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("apy")
 		e.Float64(s.Apy)
 	}
 	{
-
 		e.FieldStart("time")
 		e.Int(s.Time)
 	}
@@ -2450,7 +2406,7 @@ func (s *ApyHistory) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s ApyHistory) MarshalJSON() ([]byte, error) {
+func (s *ApyHistory) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -2463,36 +2419,31 @@ func (s *ApyHistory) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s Auction) Encode(e *jx.Encoder) {
+func (s *Auction) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s Auction) encodeFields(e *jx.Encoder) {
+func (s *Auction) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("domain")
 		e.Str(s.Domain)
 	}
 	{
-
 		e.FieldStart("owner")
 		e.Str(s.Owner)
 	}
 	{
-
 		e.FieldStart("price")
 		e.Int64(s.Price)
 	}
 	{
-
 		e.FieldStart("bids")
 		e.Int64(s.Bids)
 	}
 	{
-
 		e.FieldStart("date")
 		e.Int64(s.Date)
 	}
@@ -2619,7 +2570,7 @@ func (s *Auction) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Auction) MarshalJSON() ([]byte, error) {
+func (s *Auction) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -2632,21 +2583,19 @@ func (s *Auction) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s AuctionBidAction) Encode(e *jx.Encoder) {
+func (s *AuctionBidAction) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s AuctionBidAction) encodeFields(e *jx.Encoder) {
+func (s *AuctionBidAction) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("auction_type")
 		s.AuctionType.Encode(e)
 	}
 	{
-
 		e.FieldStart("amount")
 		s.Amount.Encode(e)
 	}
@@ -2657,12 +2606,10 @@ func (s AuctionBidAction) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		e.FieldStart("bidder")
 		s.Bidder.Encode(e)
 	}
 	{
-
 		e.FieldStart("auction")
 		s.Auction.Encode(e)
 	}
@@ -2779,7 +2726,7 @@ func (s *AuctionBidAction) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s AuctionBidAction) MarshalJSON() ([]byte, error) {
+func (s *AuctionBidAction) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -2836,16 +2783,15 @@ func (s *AuctionBidActionAuctionType) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s Auctions) Encode(e *jx.Encoder) {
+func (s *Auctions) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s Auctions) encodeFields(e *jx.Encoder) {
+func (s *Auctions) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("data")
 		e.ArrStart()
 		for _, elem := range s.Data {
@@ -2854,7 +2800,6 @@ func (s Auctions) encodeFields(e *jx.Encoder) {
 		e.ArrEnd()
 	}
 	{
-
 		e.FieldStart("total")
 		e.Int64(s.Total)
 	}
@@ -2948,7 +2893,7 @@ func (s *Auctions) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Auctions) MarshalJSON() ([]byte, error) {
+func (s *Auctions) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -2961,208 +2906,91 @@ func (s *Auctions) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s BadRequest) Encode(e *jx.Encoder) {
+func (s *Block) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s BadRequest) encodeFields(e *jx.Encoder) {
+func (s *Block) encodeFields(e *jx.Encoder) {
 	{
-
-		e.FieldStart("error")
-		e.Str(s.Error)
-	}
-}
-
-var jsonFieldsNameOfBadRequest = [1]string{
-	0: "error",
-}
-
-// Decode decodes BadRequest from json.
-func (s *BadRequest) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode BadRequest to nil")
-	}
-	var requiredBitSet [1]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "error":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				v, err := d.Str()
-				s.Error = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
-			}
-		default:
-			return d.Skip()
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode BadRequest")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
-		0b00000001,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfBadRequest) {
-					name = jsonFieldsNameOfBadRequest[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s BadRequest) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *BadRequest) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s Block) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s Block) encodeFields(e *jx.Encoder) {
-	{
-
 		e.FieldStart("workchain_id")
 		e.Int32(s.WorkchainID)
 	}
 	{
-
 		e.FieldStart("shard")
 		e.Str(s.Shard)
 	}
 	{
-
 		e.FieldStart("seqno")
 		e.Int32(s.Seqno)
 	}
 	{
-
 		e.FieldStart("root_hash")
 		e.Str(s.RootHash)
 	}
 	{
-
 		e.FieldStart("file_hash")
 		e.Str(s.FileHash)
 	}
 	{
-
 		e.FieldStart("global_id")
 		e.Int32(s.GlobalID)
 	}
 	{
-
 		e.FieldStart("version")
 		e.Int32(s.Version)
 	}
 	{
-
 		e.FieldStart("after_merge")
 		e.Bool(s.AfterMerge)
 	}
 	{
-
 		e.FieldStart("before_split")
 		e.Bool(s.BeforeSplit)
 	}
 	{
-
 		e.FieldStart("after_split")
 		e.Bool(s.AfterSplit)
 	}
 	{
-
 		e.FieldStart("want_split")
 		e.Bool(s.WantSplit)
 	}
 	{
-
 		e.FieldStart("want_merge")
 		e.Bool(s.WantMerge)
 	}
 	{
-
 		e.FieldStart("key_block")
 		e.Bool(s.KeyBlock)
 	}
 	{
-
 		e.FieldStart("gen_utime")
 		e.Int64(s.GenUtime)
 	}
 	{
-
 		e.FieldStart("start_lt")
 		e.Int64(s.StartLt)
 	}
 	{
-
 		e.FieldStart("end_lt")
 		e.Int64(s.EndLt)
 	}
 	{
-
 		e.FieldStart("vert_seqno")
 		e.Int32(s.VertSeqno)
 	}
 	{
-
 		e.FieldStart("gen_catchain_seqno")
 		e.Int32(s.GenCatchainSeqno)
 	}
 	{
-
 		e.FieldStart("min_ref_mc_seqno")
 		e.Int32(s.MinRefMcSeqno)
 	}
 	{
-
 		e.FieldStart("prev_key_block_seqno")
 		e.Int32(s.PrevKeyBlockSeqno)
 	}
@@ -3185,7 +3013,6 @@ func (s Block) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		e.FieldStart("prev_refs")
 		e.ArrStart()
 		for _, elem := range s.PrevRefs {
@@ -3194,22 +3021,18 @@ func (s Block) encodeFields(e *jx.Encoder) {
 		e.ArrEnd()
 	}
 	{
-
 		e.FieldStart("in_msg_descr_length")
 		e.Int64(s.InMsgDescrLength)
 	}
 	{
-
 		e.FieldStart("out_msg_descr_length")
 		e.Int64(s.OutMsgDescrLength)
 	}
 	{
-
 		e.FieldStart("rand_seed")
 		e.Str(s.RandSeed)
 	}
 	{
-
 		e.FieldStart("created_by")
 		e.Str(s.CreatedBy)
 	}
@@ -3640,7 +3463,7 @@ func (s *Block) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Block) MarshalJSON() ([]byte, error) {
+func (s *Block) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -3653,36 +3476,31 @@ func (s *Block) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s BlockRaw) Encode(e *jx.Encoder) {
+func (s *BlockRaw) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s BlockRaw) encodeFields(e *jx.Encoder) {
+func (s *BlockRaw) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("workchain")
 		e.UInt32(s.Workchain)
 	}
 	{
-
 		e.FieldStart("shard")
 		e.UInt64(s.Shard)
 	}
 	{
-
 		e.FieldStart("seqno")
 		e.UInt32(s.Seqno)
 	}
 	{
-
 		e.FieldStart("root_hash")
 		e.Str(s.RootHash)
 	}
 	{
-
 		e.FieldStart("file_hash")
 		e.Str(s.FileHash)
 	}
@@ -3809,7 +3627,7 @@ func (s *BlockRaw) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s BlockRaw) MarshalJSON() ([]byte, error) {
+func (s *BlockRaw) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -3864,16 +3682,15 @@ func (s *BouncePhaseType) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s ComputePhase) Encode(e *jx.Encoder) {
+func (s *ComputePhase) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s ComputePhase) encodeFields(e *jx.Encoder) {
+func (s *ComputePhase) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("skipped")
 		e.Bool(s.Skipped)
 	}
@@ -4050,7 +3867,7 @@ func (s *ComputePhase) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s ComputePhase) MarshalJSON() ([]byte, error) {
+func (s *ComputePhase) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -4105,36 +3922,31 @@ func (s *ComputeSkipReason) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s Config) Encode(e *jx.Encoder) {
+func (s *Config) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s Config) encodeFields(e *jx.Encoder) {
+func (s *Config) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("raw")
 		e.Str(s.Raw)
 	}
 	{
-
 		e.FieldStart("0")
 		e.Str(s.R0)
 	}
 	{
-
 		e.FieldStart("1")
 		e.Str(s.R1)
 	}
 	{
-
 		e.FieldStart("2")
 		e.Str(s.R2)
 	}
 	{
-
 		e.FieldStart("4")
 		e.Str(s.R4)
 	}
@@ -4364,7 +4176,7 @@ func (s *Config) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Config) MarshalJSON() ([]byte, error) {
+func (s *Config) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -4377,21 +4189,19 @@ func (s *Config) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s ContractDeployAction) Encode(e *jx.Encoder) {
+func (s *ContractDeployAction) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s ContractDeployAction) encodeFields(e *jx.Encoder) {
+func (s *ContractDeployAction) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("address")
 		e.Str(s.Address)
 	}
 	{
-
 		e.FieldStart("interfaces")
 		e.ArrStart()
 		for _, elem := range s.Interfaces {
@@ -4491,7 +4301,7 @@ func (s *ContractDeployAction) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s ContractDeployAction) MarshalJSON() ([]byte, error) {
+func (s *ContractDeployAction) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -4504,21 +4314,19 @@ func (s *ContractDeployAction) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s CreditPhase) Encode(e *jx.Encoder) {
+func (s *CreditPhase) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s CreditPhase) encodeFields(e *jx.Encoder) {
+func (s *CreditPhase) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("fees_collected")
 		e.Int64(s.FeesCollected)
 	}
 	{
-
 		e.FieldStart("credit")
 		e.Int64(s.Credit)
 	}
@@ -4606,7 +4414,7 @@ func (s *CreditPhase) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s CreditPhase) MarshalJSON() ([]byte, error) {
+func (s *CreditPhase) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -4619,21 +4427,19 @@ func (s *CreditPhase) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s DepositStakeAction) Encode(e *jx.Encoder) {
+func (s *DepositStakeAction) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s DepositStakeAction) encodeFields(e *jx.Encoder) {
+func (s *DepositStakeAction) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("amount")
 		e.Int64(s.Amount)
 	}
 	{
-
 		e.FieldStart("staker")
 		s.Staker.Encode(e)
 	}
@@ -4719,7 +4525,7 @@ func (s *DepositStakeAction) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s DepositStakeAction) MarshalJSON() ([]byte, error) {
+func (s *DepositStakeAction) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -4732,16 +4538,15 @@ func (s *DepositStakeAction) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s DnsExpiring) Encode(e *jx.Encoder) {
+func (s *DnsExpiring) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s DnsExpiring) encodeFields(e *jx.Encoder) {
+func (s *DnsExpiring) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("items")
 		e.ArrStart()
 		for _, elem := range s.Items {
@@ -4826,7 +4631,7 @@ func (s *DnsExpiring) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s DnsExpiring) MarshalJSON() ([]byte, error) {
+func (s *DnsExpiring) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -4839,21 +4644,19 @@ func (s *DnsExpiring) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s DnsExpiringItemsItem) Encode(e *jx.Encoder) {
+func (s *DnsExpiringItemsItem) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s DnsExpiringItemsItem) encodeFields(e *jx.Encoder) {
+func (s *DnsExpiringItemsItem) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("expiring_at")
 		e.Int64(s.ExpiringAt)
 	}
 	{
-
 		e.FieldStart("name")
 		e.Str(s.Name)
 	}
@@ -4958,7 +4761,7 @@ func (s *DnsExpiringItemsItem) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s DnsExpiringItemsItem) MarshalJSON() ([]byte, error) {
+func (s *DnsExpiringItemsItem) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -4971,14 +4774,14 @@ func (s *DnsExpiringItemsItem) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s DnsRecord) Encode(e *jx.Encoder) {
+func (s *DnsRecord) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s DnsRecord) encodeFields(e *jx.Encoder) {
+func (s *DnsRecord) encodeFields(e *jx.Encoder) {
 	{
 		if s.Wallet.Set {
 			e.FieldStart("wallet")
@@ -4992,7 +4795,6 @@ func (s DnsRecord) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		e.FieldStart("sites")
 		e.ArrStart()
 		for _, elem := range s.Sites {
@@ -5118,7 +4920,7 @@ func (s *DnsRecord) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s DnsRecord) MarshalJSON() ([]byte, error) {
+func (s *DnsRecord) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -5131,36 +4933,31 @@ func (s *DnsRecord) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s DomainBid) Encode(e *jx.Encoder) {
+func (s *DomainBid) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s DomainBid) encodeFields(e *jx.Encoder) {
+func (s *DomainBid) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("success")
 		e.Bool(s.Success)
 	}
 	{
-
 		e.FieldStart("value")
 		e.Int64(s.Value)
 	}
 	{
-
 		e.FieldStart("txTime")
 		e.Int64(s.TxTime)
 	}
 	{
-
 		e.FieldStart("txHash")
 		e.Str(s.TxHash)
 	}
 	{
-
 		e.FieldStart("bidder")
 		s.Bidder.Encode(e)
 	}
@@ -5286,7 +5083,7 @@ func (s *DomainBid) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s DomainBid) MarshalJSON() ([]byte, error) {
+func (s *DomainBid) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -5299,16 +5096,15 @@ func (s *DomainBid) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s DomainBids) Encode(e *jx.Encoder) {
+func (s *DomainBids) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s DomainBids) encodeFields(e *jx.Encoder) {
+func (s *DomainBids) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("data")
 		e.ArrStart()
 		for _, elem := range s.Data {
@@ -5393,7 +5189,7 @@ func (s *DomainBids) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s DomainBids) MarshalJSON() ([]byte, error) {
+func (s *DomainBids) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -5406,16 +5202,15 @@ func (s *DomainBids) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s DomainInfo) Encode(e *jx.Encoder) {
+func (s *DomainInfo) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s DomainInfo) encodeFields(e *jx.Encoder) {
+func (s *DomainInfo) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("name")
 		e.Str(s.Name)
 	}
@@ -5524,7 +5319,7 @@ func (s *DomainInfo) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s DomainInfo) MarshalJSON() ([]byte, error) {
+func (s *DomainInfo) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -5537,16 +5332,15 @@ func (s *DomainInfo) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s DomainNames) Encode(e *jx.Encoder) {
+func (s *DomainNames) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s DomainNames) encodeFields(e *jx.Encoder) {
+func (s *DomainNames) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("domains")
 		e.ArrStart()
 		for _, elem := range s.Domains {
@@ -5633,7 +5427,7 @@ func (s *DomainNames) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s DomainNames) MarshalJSON() ([]byte, error) {
+func (s *DomainNames) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -5646,16 +5440,15 @@ func (s *DomainNames) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s EmulateMessageToAccountEventReq) Encode(e *jx.Encoder) {
+func (s *EmulateMessageToAccountEventReq) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s EmulateMessageToAccountEventReq) encodeFields(e *jx.Encoder) {
+func (s *EmulateMessageToAccountEventReq) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("boc")
 		e.Str(s.Boc)
 	}
@@ -5730,7 +5523,7 @@ func (s *EmulateMessageToAccountEventReq) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s EmulateMessageToAccountEventReq) MarshalJSON() ([]byte, error) {
+func (s *EmulateMessageToAccountEventReq) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -5743,16 +5536,15 @@ func (s *EmulateMessageToAccountEventReq) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s EmulateMessageToEventReq) Encode(e *jx.Encoder) {
+func (s *EmulateMessageToEventReq) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s EmulateMessageToEventReq) encodeFields(e *jx.Encoder) {
+func (s *EmulateMessageToEventReq) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("boc")
 		e.Str(s.Boc)
 	}
@@ -5827,7 +5619,7 @@ func (s *EmulateMessageToEventReq) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s EmulateMessageToEventReq) MarshalJSON() ([]byte, error) {
+func (s *EmulateMessageToEventReq) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -5840,16 +5632,15 @@ func (s *EmulateMessageToEventReq) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s EmulateMessageToTraceReq) Encode(e *jx.Encoder) {
+func (s *EmulateMessageToTraceReq) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s EmulateMessageToTraceReq) encodeFields(e *jx.Encoder) {
+func (s *EmulateMessageToTraceReq) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("boc")
 		e.Str(s.Boc)
 	}
@@ -5924,7 +5715,7 @@ func (s *EmulateMessageToTraceReq) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s EmulateMessageToTraceReq) MarshalJSON() ([]byte, error) {
+func (s *EmulateMessageToTraceReq) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -5937,16 +5728,15 @@ func (s *EmulateMessageToTraceReq) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s EmulateWalletMessageReq) Encode(e *jx.Encoder) {
+func (s *EmulateWalletMessageReq) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s EmulateWalletMessageReq) encodeFields(e *jx.Encoder) {
+func (s *EmulateWalletMessageReq) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("boc")
 		e.Str(s.Boc)
 	}
@@ -6021,7 +5811,7 @@ func (s *EmulateWalletMessageReq) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s EmulateWalletMessageReq) MarshalJSON() ([]byte, error) {
+func (s *EmulateWalletMessageReq) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -6034,21 +5824,19 @@ func (s *EmulateWalletMessageReq) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s EncryptedComment) Encode(e *jx.Encoder) {
+func (s *EncryptedComment) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s EncryptedComment) encodeFields(e *jx.Encoder) {
+func (s *EncryptedComment) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("encryption_type")
 		e.Str(s.EncryptionType)
 	}
 	{
-
 		e.FieldStart("cipher_text")
 		e.Str(s.CipherText)
 	}
@@ -6136,7 +5924,7 @@ func (s *EncryptedComment) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s EncryptedComment) MarshalJSON() ([]byte, error) {
+func (s *EncryptedComment) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -6149,26 +5937,119 @@ func (s *EncryptedComment) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s Event) Encode(e *jx.Encoder) {
+func (s *Error) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s Event) encodeFields(e *jx.Encoder) {
+func (s *Error) encodeFields(e *jx.Encoder) {
 	{
+		e.FieldStart("error")
+		e.Str(s.Error)
+	}
+}
 
+var jsonFieldsNameOfError = [1]string{
+	0: "error",
+}
+
+// Decode decodes Error from json.
+func (s *Error) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode Error to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "error":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Str()
+				s.Error = string(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"error\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode Error")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfError) {
+					name = jsonFieldsNameOfError[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *Error) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *Error) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *Event) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *Event) encodeFields(e *jx.Encoder) {
+	{
 		e.FieldStart("event_id")
 		e.Str(s.EventID)
 	}
 	{
-
 		e.FieldStart("timestamp")
 		e.Int64(s.Timestamp)
 	}
 	{
-
 		e.FieldStart("actions")
 		e.ArrStart()
 		for _, elem := range s.Actions {
@@ -6177,7 +6058,6 @@ func (s Event) encodeFields(e *jx.Encoder) {
 		e.ArrEnd()
 	}
 	{
-
 		e.FieldStart("value_flow")
 		e.ArrStart()
 		for _, elem := range s.ValueFlow {
@@ -6186,17 +6066,14 @@ func (s Event) encodeFields(e *jx.Encoder) {
 		e.ArrEnd()
 	}
 	{
-
 		e.FieldStart("is_scam")
 		e.Bool(s.IsScam)
 	}
 	{
-
 		e.FieldStart("lt")
 		e.Int64(s.Lt)
 	}
 	{
-
 		e.FieldStart("in_progress")
 		e.Bool(s.InProgress)
 	}
@@ -6361,7 +6238,7 @@ func (s *Event) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Event) MarshalJSON() ([]byte, error) {
+func (s *Event) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -6374,16 +6251,15 @@ func (s *Event) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s FoundAccounts) Encode(e *jx.Encoder) {
+func (s *FoundAccounts) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s FoundAccounts) encodeFields(e *jx.Encoder) {
+func (s *FoundAccounts) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("addresses")
 		e.ArrStart()
 		for _, elem := range s.Addresses {
@@ -6468,7 +6344,7 @@ func (s *FoundAccounts) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s FoundAccounts) MarshalJSON() ([]byte, error) {
+func (s *FoundAccounts) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -6481,21 +6357,19 @@ func (s *FoundAccounts) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s FoundAccountsAddressesItem) Encode(e *jx.Encoder) {
+func (s *FoundAccountsAddressesItem) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s FoundAccountsAddressesItem) encodeFields(e *jx.Encoder) {
+func (s *FoundAccountsAddressesItem) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("address")
 		e.Str(s.Address)
 	}
 	{
-
 		e.FieldStart("name")
 		e.Str(s.Name)
 	}
@@ -6583,7 +6457,7 @@ func (s *FoundAccountsAddressesItem) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s FoundAccountsAddressesItem) MarshalJSON() ([]byte, error) {
+func (s *FoundAccountsAddressesItem) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -6596,16 +6470,15 @@ func (s *FoundAccountsAddressesItem) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetAccountInfoByStateInitReq) Encode(e *jx.Encoder) {
+func (s *GetAccountInfoByStateInitReq) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetAccountInfoByStateInitReq) encodeFields(e *jx.Encoder) {
+func (s *GetAccountInfoByStateInitReq) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("state_init")
 		e.Str(s.StateInit)
 	}
@@ -6680,7 +6553,7 @@ func (s *GetAccountInfoByStateInitReq) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetAccountInfoByStateInitReq) MarshalJSON() ([]byte, error) {
+func (s *GetAccountInfoByStateInitReq) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -6693,36 +6566,31 @@ func (s *GetAccountInfoByStateInitReq) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetAccountStateLiteServerOK) Encode(e *jx.Encoder) {
+func (s *GetAccountStateLiteServerOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetAccountStateLiteServerOK) encodeFields(e *jx.Encoder) {
+func (s *GetAccountStateLiteServerOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("id")
 		s.ID.Encode(e)
 	}
 	{
-
 		e.FieldStart("shardblk")
 		s.Shardblk.Encode(e)
 	}
 	{
-
 		e.FieldStart("shard_proof")
 		e.Str(s.ShardProof)
 	}
 	{
-
 		e.FieldStart("proof")
 		e.Str(s.Proof)
 	}
 	{
-
 		e.FieldStart("state")
 		e.Str(s.State)
 	}
@@ -6845,7 +6713,7 @@ func (s *GetAccountStateLiteServerOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetAccountStateLiteServerOK) MarshalJSON() ([]byte, error) {
+func (s *GetAccountStateLiteServerOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -6858,16 +6726,15 @@ func (s *GetAccountStateLiteServerOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetAccountsReq) Encode(e *jx.Encoder) {
+func (s *GetAccountsReq) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetAccountsReq) encodeFields(e *jx.Encoder) {
+func (s *GetAccountsReq) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("account_ids")
 		e.ArrStart()
 		for _, elem := range s.AccountIds {
@@ -6954,7 +6821,7 @@ func (s *GetAccountsReq) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetAccountsReq) MarshalJSON() ([]byte, error) {
+func (s *GetAccountsReq) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -6967,26 +6834,23 @@ func (s *GetAccountsReq) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetAllShardsInfoLiteServerOK) Encode(e *jx.Encoder) {
+func (s *GetAllShardsInfoLiteServerOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetAllShardsInfoLiteServerOK) encodeFields(e *jx.Encoder) {
+func (s *GetAllShardsInfoLiteServerOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("id")
 		s.ID.Encode(e)
 	}
 	{
-
 		e.FieldStart("proof")
 		e.Str(s.Proof)
 	}
 	{
-
 		e.FieldStart("data")
 		e.Str(s.Data)
 	}
@@ -7085,7 +6949,7 @@ func (s *GetAllShardsInfoLiteServerOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetAllShardsInfoLiteServerOK) MarshalJSON() ([]byte, error) {
+func (s *GetAllShardsInfoLiteServerOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7098,26 +6962,23 @@ func (s *GetAllShardsInfoLiteServerOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetBlockHeaderLiteServerOK) Encode(e *jx.Encoder) {
+func (s *GetBlockHeaderLiteServerOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetBlockHeaderLiteServerOK) encodeFields(e *jx.Encoder) {
+func (s *GetBlockHeaderLiteServerOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("id")
 		s.ID.Encode(e)
 	}
 	{
-
 		e.FieldStart("mode")
 		e.UInt32(s.Mode)
 	}
 	{
-
 		e.FieldStart("header_proof")
 		e.Str(s.HeaderProof)
 	}
@@ -7216,7 +7077,7 @@ func (s *GetBlockHeaderLiteServerOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetBlockHeaderLiteServerOK) MarshalJSON() ([]byte, error) {
+func (s *GetBlockHeaderLiteServerOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7229,21 +7090,19 @@ func (s *GetBlockHeaderLiteServerOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetBlockLiteServerOK) Encode(e *jx.Encoder) {
+func (s *GetBlockLiteServerOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetBlockLiteServerOK) encodeFields(e *jx.Encoder) {
+func (s *GetBlockLiteServerOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("id")
 		s.ID.Encode(e)
 	}
 	{
-
 		e.FieldStart("data")
 		e.Str(s.Data)
 	}
@@ -7329,7 +7188,7 @@ func (s *GetBlockLiteServerOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetBlockLiteServerOK) MarshalJSON() ([]byte, error) {
+func (s *GetBlockLiteServerOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7342,31 +7201,27 @@ func (s *GetBlockLiteServerOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetBlockProofLiteServerOK) Encode(e *jx.Encoder) {
+func (s *GetBlockProofLiteServerOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetBlockProofLiteServerOK) encodeFields(e *jx.Encoder) {
+func (s *GetBlockProofLiteServerOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("complete")
 		e.Bool(s.Complete)
 	}
 	{
-
 		e.FieldStart("from")
 		s.From.Encode(e)
 	}
 	{
-
 		e.FieldStart("to")
 		s.To.Encode(e)
 	}
 	{
-
 		e.FieldStart("steps")
 		e.ArrStart()
 		for _, elem := range s.Steps {
@@ -7486,7 +7341,7 @@ func (s *GetBlockProofLiteServerOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetBlockProofLiteServerOK) MarshalJSON() ([]byte, error) {
+func (s *GetBlockProofLiteServerOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7499,21 +7354,19 @@ func (s *GetBlockProofLiteServerOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetBlockProofLiteServerOKStepsItem) Encode(e *jx.Encoder) {
+func (s *GetBlockProofLiteServerOKStepsItem) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetBlockProofLiteServerOKStepsItem) encodeFields(e *jx.Encoder) {
+func (s *GetBlockProofLiteServerOKStepsItem) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("lite_server_block_link_back")
 		s.LiteServerBlockLinkBack.Encode(e)
 	}
 	{
-
 		e.FieldStart("lite_server_block_link_forward")
 		s.LiteServerBlockLinkForward.Encode(e)
 	}
@@ -7597,7 +7450,7 @@ func (s *GetBlockProofLiteServerOKStepsItem) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetBlockProofLiteServerOKStepsItem) MarshalJSON() ([]byte, error) {
+func (s *GetBlockProofLiteServerOKStepsItem) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7610,41 +7463,35 @@ func (s *GetBlockProofLiteServerOKStepsItem) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkBack) Encode(e *jx.Encoder) {
+func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkBack) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkBack) encodeFields(e *jx.Encoder) {
+func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkBack) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("to_key_block")
 		e.Bool(s.ToKeyBlock)
 	}
 	{
-
 		e.FieldStart("from")
 		s.From.Encode(e)
 	}
 	{
-
 		e.FieldStart("to")
 		s.To.Encode(e)
 	}
 	{
-
 		e.FieldStart("dest_proof")
 		e.Str(s.DestProof)
 	}
 	{
-
 		e.FieldStart("proof")
 		e.Str(s.Proof)
 	}
 	{
-
 		e.FieldStart("state_proof")
 		e.Str(s.StateProof)
 	}
@@ -7780,7 +7627,7 @@ func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkBack) Decode(d *jx
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkBack) MarshalJSON() ([]byte, error) {
+func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkBack) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7793,41 +7640,35 @@ func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkBack) UnmarshalJSO
 }
 
 // Encode implements json.Marshaler.
-func (s GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForward) Encode(e *jx.Encoder) {
+func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForward) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForward) encodeFields(e *jx.Encoder) {
+func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForward) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("to_key_block")
 		e.Bool(s.ToKeyBlock)
 	}
 	{
-
 		e.FieldStart("from")
 		s.From.Encode(e)
 	}
 	{
-
 		e.FieldStart("to")
 		s.To.Encode(e)
 	}
 	{
-
 		e.FieldStart("dest_proof")
 		e.Str(s.DestProof)
 	}
 	{
-
 		e.FieldStart("config_proof")
 		e.Str(s.ConfigProof)
 	}
 	{
-
 		e.FieldStart("signatures")
 		s.Signatures.Encode(e)
 	}
@@ -7961,7 +7802,7 @@ func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForward) Decode(d 
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForward) MarshalJSON() ([]byte, error) {
+func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForward) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7974,26 +7815,23 @@ func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForward) Unmarshal
 }
 
 // Encode implements json.Marshaler.
-func (s GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForwardSignatures) Encode(e *jx.Encoder) {
+func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForwardSignatures) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForwardSignatures) encodeFields(e *jx.Encoder) {
+func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForwardSignatures) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("validator_set_hash")
 		e.UInt32(s.ValidatorSetHash)
 	}
 	{
-
 		e.FieldStart("catchain_seqno")
 		e.UInt32(s.CatchainSeqno)
 	}
 	{
-
 		e.FieldStart("signatures")
 		e.ArrStart()
 		for _, elem := range s.Signatures {
@@ -8104,7 +7942,7 @@ func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForwardSignatures)
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForwardSignatures) MarshalJSON() ([]byte, error) {
+func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForwardSignatures) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8117,21 +7955,19 @@ func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForwardSignatures)
 }
 
 // Encode implements json.Marshaler.
-func (s GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForwardSignaturesSignaturesItem) Encode(e *jx.Encoder) {
+func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForwardSignaturesSignaturesItem) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForwardSignaturesSignaturesItem) encodeFields(e *jx.Encoder) {
+func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForwardSignaturesSignaturesItem) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("node_id_short")
 		e.Str(s.NodeIDShort)
 	}
 	{
-
 		e.FieldStart("signature")
 		e.Str(s.Signature)
 	}
@@ -8219,7 +8055,7 @@ func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForwardSignaturesS
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForwardSignaturesSignaturesItem) MarshalJSON() ([]byte, error) {
+func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForwardSignaturesSignaturesItem) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8232,31 +8068,27 @@ func (s *GetBlockProofLiteServerOKStepsItemLiteServerBlockLinkForwardSignaturesS
 }
 
 // Encode implements json.Marshaler.
-func (s GetConfigAllLiteServerOK) Encode(e *jx.Encoder) {
+func (s *GetConfigAllLiteServerOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetConfigAllLiteServerOK) encodeFields(e *jx.Encoder) {
+func (s *GetConfigAllLiteServerOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("mode")
 		e.UInt32(s.Mode)
 	}
 	{
-
 		e.FieldStart("id")
 		s.ID.Encode(e)
 	}
 	{
-
 		e.FieldStart("state_proof")
 		e.Str(s.StateProof)
 	}
 	{
-
 		e.FieldStart("config_proof")
 		e.Str(s.ConfigProof)
 	}
@@ -8368,7 +8200,7 @@ func (s *GetConfigAllLiteServerOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetConfigAllLiteServerOK) MarshalJSON() ([]byte, error) {
+func (s *GetConfigAllLiteServerOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8381,31 +8213,27 @@ func (s *GetConfigAllLiteServerOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetListBlockTransactionsLiteServerOK) Encode(e *jx.Encoder) {
+func (s *GetListBlockTransactionsLiteServerOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetListBlockTransactionsLiteServerOK) encodeFields(e *jx.Encoder) {
+func (s *GetListBlockTransactionsLiteServerOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("id")
 		s.ID.Encode(e)
 	}
 	{
-
 		e.FieldStart("req_count")
 		e.UInt32(s.ReqCount)
 	}
 	{
-
 		e.FieldStart("incomplete")
 		e.Bool(s.Incomplete)
 	}
 	{
-
 		e.FieldStart("ids")
 		e.ArrStart()
 		for _, elem := range s.Ids {
@@ -8414,7 +8242,6 @@ func (s GetListBlockTransactionsLiteServerOK) encodeFields(e *jx.Encoder) {
 		e.ArrEnd()
 	}
 	{
-
 		e.FieldStart("proof")
 		e.Str(s.Proof)
 	}
@@ -8545,7 +8372,7 @@ func (s *GetListBlockTransactionsLiteServerOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetListBlockTransactionsLiteServerOK) MarshalJSON() ([]byte, error) {
+func (s *GetListBlockTransactionsLiteServerOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8558,16 +8385,15 @@ func (s *GetListBlockTransactionsLiteServerOK) UnmarshalJSON(data []byte) error 
 }
 
 // Encode implements json.Marshaler.
-func (s GetListBlockTransactionsLiteServerOKIdsItem) Encode(e *jx.Encoder) {
+func (s *GetListBlockTransactionsLiteServerOKIdsItem) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetListBlockTransactionsLiteServerOKIdsItem) encodeFields(e *jx.Encoder) {
+func (s *GetListBlockTransactionsLiteServerOKIdsItem) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("mode")
 		e.UInt32(s.Mode)
 	}
@@ -8693,7 +8519,7 @@ func (s *GetListBlockTransactionsLiteServerOKIdsItem) Decode(d *jx.Decoder) erro
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetListBlockTransactionsLiteServerOKIdsItem) MarshalJSON() ([]byte, error) {
+func (s *GetListBlockTransactionsLiteServerOKIdsItem) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8706,51 +8532,43 @@ func (s *GetListBlockTransactionsLiteServerOKIdsItem) UnmarshalJSON(data []byte)
 }
 
 // Encode implements json.Marshaler.
-func (s GetMasterchainInfoExtLiteServerOK) Encode(e *jx.Encoder) {
+func (s *GetMasterchainInfoExtLiteServerOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetMasterchainInfoExtLiteServerOK) encodeFields(e *jx.Encoder) {
+func (s *GetMasterchainInfoExtLiteServerOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("mode")
 		e.UInt32(s.Mode)
 	}
 	{
-
 		e.FieldStart("version")
 		e.UInt32(s.Version)
 	}
 	{
-
 		e.FieldStart("capabilities")
 		e.UInt64(s.Capabilities)
 	}
 	{
-
 		e.FieldStart("last")
 		s.Last.Encode(e)
 	}
 	{
-
 		e.FieldStart("last_utime")
 		e.UInt32(s.LastUtime)
 	}
 	{
-
 		e.FieldStart("now")
 		e.UInt32(s.Now)
 	}
 	{
-
 		e.FieldStart("state_root_hash")
 		e.Str(s.StateRootHash)
 	}
 	{
-
 		e.FieldStart("init")
 		s.Init.Encode(e)
 	}
@@ -8912,7 +8730,7 @@ func (s *GetMasterchainInfoExtLiteServerOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetMasterchainInfoExtLiteServerOK) MarshalJSON() ([]byte, error) {
+func (s *GetMasterchainInfoExtLiteServerOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -8925,26 +8743,23 @@ func (s *GetMasterchainInfoExtLiteServerOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetMasterchainInfoLiteServerOK) Encode(e *jx.Encoder) {
+func (s *GetMasterchainInfoLiteServerOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetMasterchainInfoLiteServerOK) encodeFields(e *jx.Encoder) {
+func (s *GetMasterchainInfoLiteServerOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("last")
 		s.Last.Encode(e)
 	}
 	{
-
 		e.FieldStart("state_root_hash")
 		e.Str(s.StateRootHash)
 	}
 	{
-
 		e.FieldStart("init")
 		s.Init.Encode(e)
 	}
@@ -9041,7 +8856,7 @@ func (s *GetMasterchainInfoLiteServerOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetMasterchainInfoLiteServerOK) MarshalJSON() ([]byte, error) {
+func (s *GetMasterchainInfoLiteServerOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -9054,16 +8869,15 @@ func (s *GetMasterchainInfoLiteServerOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetNftItemsByAddressesReq) Encode(e *jx.Encoder) {
+func (s *GetNftItemsByAddressesReq) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetNftItemsByAddressesReq) encodeFields(e *jx.Encoder) {
+func (s *GetNftItemsByAddressesReq) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("account_ids")
 		e.ArrStart()
 		for _, elem := range s.AccountIds {
@@ -9150,7 +8964,7 @@ func (s *GetNftItemsByAddressesReq) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetNftItemsByAddressesReq) MarshalJSON() ([]byte, error) {
+func (s *GetNftItemsByAddressesReq) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -9163,16 +8977,15 @@ func (s *GetNftItemsByAddressesReq) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetPublicKeyByAccountIDOK) Encode(e *jx.Encoder) {
+func (s *GetPublicKeyByAccountIDOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetPublicKeyByAccountIDOK) encodeFields(e *jx.Encoder) {
+func (s *GetPublicKeyByAccountIDOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("public_key")
 		e.Str(s.PublicKey)
 	}
@@ -9247,7 +9060,7 @@ func (s *GetPublicKeyByAccountIDOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetPublicKeyByAccountIDOK) MarshalJSON() ([]byte, error) {
+func (s *GetPublicKeyByAccountIDOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -9260,16 +9073,15 @@ func (s *GetPublicKeyByAccountIDOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetRatesOK) Encode(e *jx.Encoder) {
+func (s *GetRatesOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetRatesOK) encodeFields(e *jx.Encoder) {
+func (s *GetRatesOK) encodeFields(e *jx.Encoder) {
 	{
-
 		if len(s.Rates) != 0 {
 			e.FieldStart("rates")
 			e.Raw(s.Rates)
@@ -9346,7 +9158,7 @@ func (s *GetRatesOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetRatesOK) MarshalJSON() ([]byte, error) {
+func (s *GetRatesOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -9359,21 +9171,19 @@ func (s *GetRatesOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetShardBlockProofLiteServerOK) Encode(e *jx.Encoder) {
+func (s *GetShardBlockProofLiteServerOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetShardBlockProofLiteServerOK) encodeFields(e *jx.Encoder) {
+func (s *GetShardBlockProofLiteServerOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("masterchain_id")
 		s.MasterchainID.Encode(e)
 	}
 	{
-
 		e.FieldStart("links")
 		e.ArrStart()
 		for _, elem := range s.Links {
@@ -9469,7 +9279,7 @@ func (s *GetShardBlockProofLiteServerOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetShardBlockProofLiteServerOK) MarshalJSON() ([]byte, error) {
+func (s *GetShardBlockProofLiteServerOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -9482,21 +9292,19 @@ func (s *GetShardBlockProofLiteServerOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetShardBlockProofLiteServerOKLinksItem) Encode(e *jx.Encoder) {
+func (s *GetShardBlockProofLiteServerOKLinksItem) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetShardBlockProofLiteServerOKLinksItem) encodeFields(e *jx.Encoder) {
+func (s *GetShardBlockProofLiteServerOKLinksItem) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("id")
 		s.ID.Encode(e)
 	}
 	{
-
 		e.FieldStart("proof")
 		e.Str(s.Proof)
 	}
@@ -9582,7 +9390,7 @@ func (s *GetShardBlockProofLiteServerOKLinksItem) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetShardBlockProofLiteServerOKLinksItem) MarshalJSON() ([]byte, error) {
+func (s *GetShardBlockProofLiteServerOKLinksItem) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -9595,31 +9403,27 @@ func (s *GetShardBlockProofLiteServerOKLinksItem) UnmarshalJSON(data []byte) err
 }
 
 // Encode implements json.Marshaler.
-func (s GetShardInfoLiteServerOK) Encode(e *jx.Encoder) {
+func (s *GetShardInfoLiteServerOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetShardInfoLiteServerOK) encodeFields(e *jx.Encoder) {
+func (s *GetShardInfoLiteServerOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("id")
 		s.ID.Encode(e)
 	}
 	{
-
 		e.FieldStart("shardblk")
 		s.Shardblk.Encode(e)
 	}
 	{
-
 		e.FieldStart("shard_proof")
 		e.Str(s.ShardProof)
 	}
 	{
-
 		e.FieldStart("shard_descr")
 		e.Str(s.ShardDescr)
 	}
@@ -9729,7 +9533,7 @@ func (s *GetShardInfoLiteServerOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetShardInfoLiteServerOK) MarshalJSON() ([]byte, error) {
+func (s *GetShardInfoLiteServerOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -9742,31 +9546,27 @@ func (s *GetShardInfoLiteServerOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetStateLiteServerOK) Encode(e *jx.Encoder) {
+func (s *GetStateLiteServerOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetStateLiteServerOK) encodeFields(e *jx.Encoder) {
+func (s *GetStateLiteServerOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("id")
 		s.ID.Encode(e)
 	}
 	{
-
 		e.FieldStart("root_hash")
 		e.Str(s.RootHash)
 	}
 	{
-
 		e.FieldStart("file_hash")
 		e.Str(s.FileHash)
 	}
 	{
-
 		e.FieldStart("data")
 		e.Str(s.Data)
 	}
@@ -9878,7 +9678,7 @@ func (s *GetStateLiteServerOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetStateLiteServerOK) MarshalJSON() ([]byte, error) {
+func (s *GetStateLiteServerOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -9891,16 +9691,15 @@ func (s *GetStateLiteServerOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetStorageProvidersOK) Encode(e *jx.Encoder) {
+func (s *GetStorageProvidersOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetStorageProvidersOK) encodeFields(e *jx.Encoder) {
+func (s *GetStorageProvidersOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("providers")
 		e.ArrStart()
 		for _, elem := range s.Providers {
@@ -9985,7 +9784,7 @@ func (s *GetStorageProvidersOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetStorageProvidersOK) MarshalJSON() ([]byte, error) {
+func (s *GetStorageProvidersOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -9998,16 +9797,15 @@ func (s *GetStorageProvidersOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetTimeLiteServerOK) Encode(e *jx.Encoder) {
+func (s *GetTimeLiteServerOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetTimeLiteServerOK) encodeFields(e *jx.Encoder) {
+func (s *GetTimeLiteServerOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("time")
 		e.UInt32(s.Time)
 	}
@@ -10082,7 +9880,7 @@ func (s *GetTimeLiteServerOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetTimeLiteServerOK) MarshalJSON() ([]byte, error) {
+func (s *GetTimeLiteServerOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -10095,16 +9893,15 @@ func (s *GetTimeLiteServerOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetTonConnectPayloadOK) Encode(e *jx.Encoder) {
+func (s *GetTonConnectPayloadOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetTonConnectPayloadOK) encodeFields(e *jx.Encoder) {
+func (s *GetTonConnectPayloadOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("payload")
 		e.Str(s.Payload)
 	}
@@ -10179,7 +9976,7 @@ func (s *GetTonConnectPayloadOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetTonConnectPayloadOK) MarshalJSON() ([]byte, error) {
+func (s *GetTonConnectPayloadOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -10192,16 +9989,15 @@ func (s *GetTonConnectPayloadOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetTransactionsLiteServerOK) Encode(e *jx.Encoder) {
+func (s *GetTransactionsLiteServerOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetTransactionsLiteServerOK) encodeFields(e *jx.Encoder) {
+func (s *GetTransactionsLiteServerOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("ids")
 		e.ArrStart()
 		for _, elem := range s.Ids {
@@ -10210,7 +10006,6 @@ func (s GetTransactionsLiteServerOK) encodeFields(e *jx.Encoder) {
 		e.ArrEnd()
 	}
 	{
-
 		e.FieldStart("transactions")
 		e.Str(s.Transactions)
 	}
@@ -10304,7 +10099,7 @@ func (s *GetTransactionsLiteServerOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetTransactionsLiteServerOK) MarshalJSON() ([]byte, error) {
+func (s *GetTransactionsLiteServerOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -10317,16 +10112,15 @@ func (s *GetTransactionsLiteServerOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s GetWalletBackupOK) Encode(e *jx.Encoder) {
+func (s *GetWalletBackupOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s GetWalletBackupOK) encodeFields(e *jx.Encoder) {
+func (s *GetWalletBackupOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("dump")
 		e.Str(s.Dump)
 	}
@@ -10401,7 +10195,7 @@ func (s *GetWalletBackupOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s GetWalletBackupOK) MarshalJSON() ([]byte, error) {
+func (s *GetWalletBackupOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -10414,21 +10208,19 @@ func (s *GetWalletBackupOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s ImagePreview) Encode(e *jx.Encoder) {
+func (s *ImagePreview) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s ImagePreview) encodeFields(e *jx.Encoder) {
+func (s *ImagePreview) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("resolution")
 		e.Str(s.Resolution)
 	}
 	{
-
 		e.FieldStart("url")
 		e.Str(s.URL)
 	}
@@ -10516,7 +10308,7 @@ func (s *ImagePreview) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s ImagePreview) MarshalJSON() ([]byte, error) {
+func (s *ImagePreview) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -10529,26 +10321,23 @@ func (s *ImagePreview) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s InitStateRaw) Encode(e *jx.Encoder) {
+func (s *InitStateRaw) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s InitStateRaw) encodeFields(e *jx.Encoder) {
+func (s *InitStateRaw) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("workchain")
 		e.UInt32(s.Workchain)
 	}
 	{
-
 		e.FieldStart("root_hash")
 		e.Str(s.RootHash)
 	}
 	{
-
 		e.FieldStart("file_hash")
 		e.Str(s.FileHash)
 	}
@@ -10649,7 +10438,7 @@ func (s *InitStateRaw) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s InitStateRaw) MarshalJSON() ([]byte, error) {
+func (s *InitStateRaw) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -10662,123 +10451,23 @@ func (s *InitStateRaw) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s InternalError) Encode(e *jx.Encoder) {
+func (s *JettonBalance) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s InternalError) encodeFields(e *jx.Encoder) {
+func (s *JettonBalance) encodeFields(e *jx.Encoder) {
 	{
-
-		e.FieldStart("error")
-		e.Str(s.Error)
-	}
-}
-
-var jsonFieldsNameOfInternalError = [1]string{
-	0: "error",
-}
-
-// Decode decodes InternalError from json.
-func (s *InternalError) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode InternalError to nil")
-	}
-	var requiredBitSet [1]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "error":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				v, err := d.Str()
-				s.Error = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
-			}
-		default:
-			return d.Skip()
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode InternalError")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
-		0b00000001,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfInternalError) {
-					name = jsonFieldsNameOfInternalError[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s InternalError) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *InternalError) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s JettonBalance) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s JettonBalance) encodeFields(e *jx.Encoder) {
-	{
-
 		e.FieldStart("balance")
 		e.Str(s.Balance)
 	}
 	{
-
 		e.FieldStart("wallet_address")
 		s.WalletAddress.Encode(e)
 	}
 	{
-
 		e.FieldStart("jetton")
 		s.Jetton.Encode(e)
 	}
@@ -10875,7 +10564,7 @@ func (s *JettonBalance) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s JettonBalance) MarshalJSON() ([]byte, error) {
+func (s *JettonBalance) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -10888,31 +10577,27 @@ func (s *JettonBalance) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s JettonInfo) Encode(e *jx.Encoder) {
+func (s *JettonInfo) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s JettonInfo) encodeFields(e *jx.Encoder) {
+func (s *JettonInfo) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("mintable")
 		e.Bool(s.Mintable)
 	}
 	{
-
 		e.FieldStart("total_supply")
 		e.Str(s.TotalSupply)
 	}
 	{
-
 		e.FieldStart("metadata")
 		s.Metadata.Encode(e)
 	}
 	{
-
 		e.FieldStart("verification")
 		s.Verification.Encode(e)
 	}
@@ -11022,7 +10707,7 @@ func (s *JettonInfo) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s JettonInfo) MarshalJSON() ([]byte, error) {
+func (s *JettonInfo) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -11035,31 +10720,27 @@ func (s *JettonInfo) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s JettonMetadata) Encode(e *jx.Encoder) {
+func (s *JettonMetadata) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s JettonMetadata) encodeFields(e *jx.Encoder) {
+func (s *JettonMetadata) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("address")
 		e.Str(s.Address)
 	}
 	{
-
 		e.FieldStart("name")
 		e.Str(s.Name)
 	}
 	{
-
 		e.FieldStart("symbol")
 		e.Str(s.Symbol)
 	}
 	{
-
 		e.FieldStart("decimals")
 		e.Str(s.Decimals)
 	}
@@ -11298,7 +10979,7 @@ func (s *JettonMetadata) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s JettonMetadata) MarshalJSON() ([]byte, error) {
+func (s *JettonMetadata) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -11311,41 +10992,35 @@ func (s *JettonMetadata) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s JettonPreview) Encode(e *jx.Encoder) {
+func (s *JettonPreview) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s JettonPreview) encodeFields(e *jx.Encoder) {
+func (s *JettonPreview) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("address")
 		e.Str(s.Address)
 	}
 	{
-
 		e.FieldStart("name")
 		e.Str(s.Name)
 	}
 	{
-
 		e.FieldStart("symbol")
 		e.Str(s.Symbol)
 	}
 	{
-
 		e.FieldStart("decimals")
 		e.Int(s.Decimals)
 	}
 	{
-
 		e.FieldStart("image")
 		e.Str(s.Image)
 	}
 	{
-
 		e.FieldStart("verification")
 		s.Verification.Encode(e)
 	}
@@ -11483,7 +11158,7 @@ func (s *JettonPreview) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s JettonPreview) MarshalJSON() ([]byte, error) {
+func (s *JettonPreview) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -11496,26 +11171,23 @@ func (s *JettonPreview) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s JettonQuantity) Encode(e *jx.Encoder) {
+func (s *JettonQuantity) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s JettonQuantity) encodeFields(e *jx.Encoder) {
+func (s *JettonQuantity) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("quantity")
 		e.Str(s.Quantity)
 	}
 	{
-
 		e.FieldStart("wallet_address")
 		s.WalletAddress.Encode(e)
 	}
 	{
-
 		e.FieldStart("jetton")
 		s.Jetton.Encode(e)
 	}
@@ -11612,7 +11284,7 @@ func (s *JettonQuantity) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s JettonQuantity) MarshalJSON() ([]byte, error) {
+func (s *JettonQuantity) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -11625,56 +11297,47 @@ func (s *JettonQuantity) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s JettonSwapAction) Encode(e *jx.Encoder) {
+func (s *JettonSwapAction) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s JettonSwapAction) encodeFields(e *jx.Encoder) {
+func (s *JettonSwapAction) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("dex")
 		s.Dex.Encode(e)
 	}
 	{
-
 		e.FieldStart("amount_in")
 		e.Str(s.AmountIn)
 	}
 	{
-
 		e.FieldStart("amount_out")
 		e.Str(s.AmountOut)
 	}
 	{
-
 		e.FieldStart("user_wallet")
 		s.UserWallet.Encode(e)
 	}
 	{
-
 		e.FieldStart("router")
 		s.Router.Encode(e)
 	}
 	{
-
 		e.FieldStart("jetton_wallet_in")
 		e.Str(s.JettonWalletIn)
 	}
 	{
-
 		e.FieldStart("jetton_master_in")
 		s.JettonMasterIn.Encode(e)
 	}
 	{
-
 		e.FieldStart("jetton_wallet_out")
 		e.Str(s.JettonWalletOut)
 	}
 	{
-
 		e.FieldStart("jetton_master_out")
 		s.JettonMasterOut.Encode(e)
 	}
@@ -11844,7 +11507,7 @@ func (s *JettonSwapAction) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s JettonSwapAction) MarshalJSON() ([]byte, error) {
+func (s *JettonSwapAction) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -11897,14 +11560,14 @@ func (s *JettonSwapActionDex) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s JettonTransferAction) Encode(e *jx.Encoder) {
+func (s *JettonTransferAction) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s JettonTransferAction) encodeFields(e *jx.Encoder) {
+func (s *JettonTransferAction) encodeFields(e *jx.Encoder) {
 	{
 		if s.Sender.Set {
 			e.FieldStart("sender")
@@ -11918,17 +11581,14 @@ func (s JettonTransferAction) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		e.FieldStart("senders_wallet")
 		e.Str(s.SendersWallet)
 	}
 	{
-
 		e.FieldStart("recipients_wallet")
 		e.Str(s.RecipientsWallet)
 	}
 	{
-
 		e.FieldStart("amount")
 		e.Str(s.Amount)
 	}
@@ -11951,7 +11611,6 @@ func (s JettonTransferAction) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		e.FieldStart("jetton")
 		s.Jetton.Encode(e)
 	}
@@ -12119,7 +11778,7 @@ func (s *JettonTransferAction) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s JettonTransferAction) MarshalJSON() ([]byte, error) {
+func (s *JettonTransferAction) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -12174,16 +11833,15 @@ func (s *JettonVerificationType) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s Jettons) Encode(e *jx.Encoder) {
+func (s *Jettons) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s Jettons) encodeFields(e *jx.Encoder) {
+func (s *Jettons) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("jettons")
 		e.ArrStart()
 		for _, elem := range s.Jettons {
@@ -12268,7 +11926,7 @@ func (s *Jettons) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Jettons) MarshalJSON() ([]byte, error) {
+func (s *Jettons) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -12281,16 +11939,15 @@ func (s *Jettons) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s JettonsBalances) Encode(e *jx.Encoder) {
+func (s *JettonsBalances) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s JettonsBalances) encodeFields(e *jx.Encoder) {
+func (s *JettonsBalances) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("balances")
 		e.ArrStart()
 		for _, elem := range s.Balances {
@@ -12375,7 +12032,7 @@ func (s *JettonsBalances) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s JettonsBalances) MarshalJSON() ([]byte, error) {
+func (s *JettonsBalances) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -12388,46 +12045,39 @@ func (s *JettonsBalances) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s Message) Encode(e *jx.Encoder) {
+func (s *Message) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s Message) encodeFields(e *jx.Encoder) {
+func (s *Message) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("created_lt")
 		e.Int64(s.CreatedLt)
 	}
 	{
-
 		e.FieldStart("ihr_disabled")
 		e.Bool(s.IhrDisabled)
 	}
 	{
-
 		e.FieldStart("bounce")
 		e.Bool(s.Bounce)
 	}
 	{
-
 		e.FieldStart("bounced")
 		e.Bool(s.Bounced)
 	}
 	{
-
 		e.FieldStart("value")
 		e.Int64(s.Value)
 	}
 	{
-
 		e.FieldStart("fwd_fee")
 		e.Int64(s.FwdFee)
 	}
 	{
-
 		e.FieldStart("ihr_fee")
 		e.Int64(s.IhrFee)
 	}
@@ -12444,12 +12094,10 @@ func (s Message) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		e.FieldStart("import_fee")
 		e.Int64(s.ImportFee)
 	}
 	{
-
 		e.FieldStart("created_at")
 		e.Int64(s.CreatedAt)
 	}
@@ -12478,7 +12126,6 @@ func (s Message) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		if len(s.DecodedBody) != 0 {
 			e.FieldStart("decoded_body")
 			e.Raw(s.DecodedBody)
@@ -12738,7 +12385,7 @@ func (s *Message) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Message) MarshalJSON() ([]byte, error) {
+func (s *Message) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -12751,26 +12398,23 @@ func (s *Message) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s MessageConsequences) Encode(e *jx.Encoder) {
+func (s *MessageConsequences) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s MessageConsequences) encodeFields(e *jx.Encoder) {
+func (s *MessageConsequences) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("trace")
 		s.Trace.Encode(e)
 	}
 	{
-
 		e.FieldStart("risk")
 		s.Risk.Encode(e)
 	}
 	{
-
 		e.FieldStart("event")
 		s.Event.Encode(e)
 	}
@@ -12865,7 +12509,7 @@ func (s *MessageConsequences) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s MessageConsequences) MarshalJSON() ([]byte, error) {
+func (s *MessageConsequences) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -12878,26 +12522,23 @@ func (s *MessageConsequences) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s MethodExecutionResult) Encode(e *jx.Encoder) {
+func (s *MethodExecutionResult) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s MethodExecutionResult) encodeFields(e *jx.Encoder) {
+func (s *MethodExecutionResult) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("success")
 		e.Bool(s.Success)
 	}
 	{
-
 		e.FieldStart("exit_code")
 		e.Int(s.ExitCode)
 	}
 	{
-
 		e.FieldStart("stack")
 		e.ArrStart()
 		for _, elem := range s.Stack {
@@ -12906,7 +12547,6 @@ func (s MethodExecutionResult) encodeFields(e *jx.Encoder) {
 		e.ArrEnd()
 	}
 	{
-
 		if len(s.Decoded) != 0 {
 			e.FieldStart("decoded")
 			e.Raw(s.Decoded)
@@ -13027,7 +12667,7 @@ func (s *MethodExecutionResult) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s MethodExecutionResult) MarshalJSON() ([]byte, error) {
+func (s *MethodExecutionResult) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -13040,21 +12680,19 @@ func (s *MethodExecutionResult) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s NftCollection) Encode(e *jx.Encoder) {
+func (s *NftCollection) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s NftCollection) encodeFields(e *jx.Encoder) {
+func (s *NftCollection) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("address")
 		e.Str(s.Address)
 	}
 	{
-
 		e.FieldStart("next_item_index")
 		e.Int64(s.NextItemIndex)
 	}
@@ -13065,7 +12703,6 @@ func (s NftCollection) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		e.FieldStart("raw_collection_content")
 		e.Str(s.RawCollectionContent)
 	}
@@ -13194,7 +12831,7 @@ func (s *NftCollection) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s NftCollection) MarshalJSON() ([]byte, error) {
+func (s *NftCollection) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -13265,16 +12902,15 @@ func (s *NftCollectionMetadata) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s NftCollections) Encode(e *jx.Encoder) {
+func (s *NftCollections) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s NftCollections) encodeFields(e *jx.Encoder) {
+func (s *NftCollections) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("nft_collections")
 		e.ArrStart()
 		for _, elem := range s.NftCollections {
@@ -13359,7 +12995,7 @@ func (s *NftCollections) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s NftCollections) MarshalJSON() ([]byte, error) {
+func (s *NftCollections) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -13372,21 +13008,19 @@ func (s *NftCollections) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s NftItem) Encode(e *jx.Encoder) {
+func (s *NftItem) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s NftItem) encodeFields(e *jx.Encoder) {
+func (s *NftItem) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("address")
 		e.Str(s.Address)
 	}
 	{
-
 		e.FieldStart("index")
 		e.Int64(s.Index)
 	}
@@ -13403,12 +13037,10 @@ func (s NftItem) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		e.FieldStart("verified")
 		e.Bool(s.Verified)
 	}
 	{
-
 		e.FieldStart("metadata")
 		s.Metadata.Encode(e)
 	}
@@ -13435,7 +13067,6 @@ func (s NftItem) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		e.FieldStart("approved_by")
 		e.ArrStart()
 		for _, elem := range s.ApprovedBy {
@@ -13633,7 +13264,7 @@ func (s *NftItem) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s NftItem) MarshalJSON() ([]byte, error) {
+func (s *NftItem) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -13686,26 +13317,23 @@ func (s *NftItemApprovedByItem) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s NftItemCollection) Encode(e *jx.Encoder) {
+func (s *NftItemCollection) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s NftItemCollection) encodeFields(e *jx.Encoder) {
+func (s *NftItemCollection) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("address")
 		e.Str(s.Address)
 	}
 	{
-
 		e.FieldStart("name")
 		e.Str(s.Name)
 	}
 	{
-
 		e.FieldStart("description")
 		e.Str(s.Description)
 	}
@@ -13806,7 +13434,7 @@ func (s *NftItemCollection) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s NftItemCollection) MarshalJSON() ([]byte, error) {
+func (s *NftItemCollection) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -13877,14 +13505,14 @@ func (s *NftItemMetadata) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s NftItemTransferAction) Encode(e *jx.Encoder) {
+func (s *NftItemTransferAction) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s NftItemTransferAction) encodeFields(e *jx.Encoder) {
+func (s *NftItemTransferAction) encodeFields(e *jx.Encoder) {
 	{
 		if s.Sender.Set {
 			e.FieldStart("sender")
@@ -13898,7 +13526,6 @@ func (s NftItemTransferAction) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		e.FieldStart("nft")
 		e.Str(s.Nft)
 	}
@@ -14063,7 +13690,7 @@ func (s *NftItemTransferAction) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s NftItemTransferAction) MarshalJSON() ([]byte, error) {
+func (s *NftItemTransferAction) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -14076,16 +13703,15 @@ func (s *NftItemTransferAction) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s NftItems) Encode(e *jx.Encoder) {
+func (s *NftItems) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s NftItems) encodeFields(e *jx.Encoder) {
+func (s *NftItems) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("nft_items")
 		e.ArrStart()
 		for _, elem := range s.NftItems {
@@ -14170,7 +13796,7 @@ func (s *NftItems) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s NftItems) MarshalJSON() ([]byte, error) {
+func (s *NftItems) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -14183,36 +13809,31 @@ func (s *NftItems) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s NftPurchaseAction) Encode(e *jx.Encoder) {
+func (s *NftPurchaseAction) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s NftPurchaseAction) encodeFields(e *jx.Encoder) {
+func (s *NftPurchaseAction) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("auction_type")
 		s.AuctionType.Encode(e)
 	}
 	{
-
 		e.FieldStart("amount")
 		s.Amount.Encode(e)
 	}
 	{
-
 		e.FieldStart("nft")
 		s.Nft.Encode(e)
 	}
 	{
-
 		e.FieldStart("seller")
 		s.Seller.Encode(e)
 	}
 	{
-
 		e.FieldStart("buyer")
 		s.Buyer.Encode(e)
 	}
@@ -14329,7 +13950,7 @@ func (s *NftPurchaseAction) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s NftPurchaseAction) MarshalJSON() ([]byte, error) {
+func (s *NftPurchaseAction) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -14379,103 +14000,6 @@ func (s NftPurchaseActionAuctionType) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *NftPurchaseActionAuctionType) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s NotFound) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s NotFound) encodeFields(e *jx.Encoder) {
-	{
-
-		e.FieldStart("error")
-		e.Str(s.Error)
-	}
-}
-
-var jsonFieldsNameOfNotFound = [1]string{
-	0: "error",
-}
-
-// Decode decodes NotFound from json.
-func (s *NotFound) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode NotFound to nil")
-	}
-	var requiredBitSet [1]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "error":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				v, err := d.Str()
-				s.Error = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
-			}
-		default:
-			return d.Skip()
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode NotFound")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
-		0b00000001,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfNotFound) {
-					name = jsonFieldsNameOfNotFound[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s NotFound) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *NotFound) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -15784,26 +15308,23 @@ func (s *OptWalletDNS) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s PoolImplementation) Encode(e *jx.Encoder) {
+func (s *PoolImplementation) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s PoolImplementation) encodeFields(e *jx.Encoder) {
+func (s *PoolImplementation) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("name")
 		e.Str(s.Name)
 	}
 	{
-
 		e.FieldStart("description")
 		e.Str(s.Description)
 	}
 	{
-
 		e.FieldStart("url")
 		e.Str(s.URL)
 	}
@@ -15904,7 +15425,7 @@ func (s *PoolImplementation) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s PoolImplementation) MarshalJSON() ([]byte, error) {
+func (s *PoolImplementation) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -15917,66 +15438,55 @@ func (s *PoolImplementation) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s PoolInfo) Encode(e *jx.Encoder) {
+func (s *PoolInfo) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s PoolInfo) encodeFields(e *jx.Encoder) {
+func (s *PoolInfo) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("address")
 		e.Str(s.Address)
 	}
 	{
-
 		e.FieldStart("name")
 		e.Str(s.Name)
 	}
 	{
-
 		e.FieldStart("total_amount")
 		e.Int64(s.TotalAmount)
 	}
 	{
-
 		e.FieldStart("implementation")
 		s.Implementation.Encode(e)
 	}
 	{
-
 		e.FieldStart("apy")
 		e.Float64(s.Apy)
 	}
 	{
-
 		e.FieldStart("min_stake")
 		e.Int64(s.MinStake)
 	}
 	{
-
 		e.FieldStart("cycle_start")
 		e.Int64(s.CycleStart)
 	}
 	{
-
 		e.FieldStart("cycle_end")
 		e.Int64(s.CycleEnd)
 	}
 	{
-
 		e.FieldStart("verified")
 		e.Bool(s.Verified)
 	}
 	{
-
 		e.FieldStart("current_nominators")
 		e.Int(s.CurrentNominators)
 	}
 	{
-
 		e.FieldStart("max_nominators")
 		e.Int(s.MaxNominators)
 	}
@@ -16197,7 +15707,7 @@ func (s *PoolInfo) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s PoolInfo) MarshalJSON() ([]byte, error) {
+func (s *PoolInfo) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -16252,21 +15762,19 @@ func (s *PoolInfoImplementation) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s Price) Encode(e *jx.Encoder) {
+func (s *Price) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s Price) encodeFields(e *jx.Encoder) {
+func (s *Price) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("value")
 		e.Str(s.Value)
 	}
 	{
-
 		e.FieldStart("token_name")
 		e.Str(s.TokenName)
 	}
@@ -16354,7 +15862,7 @@ func (s *Price) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Price) MarshalJSON() ([]byte, error) {
+func (s *Price) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -16367,21 +15875,19 @@ func (s *Price) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s RawAccount) Encode(e *jx.Encoder) {
+func (s *RawAccount) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s RawAccount) encodeFields(e *jx.Encoder) {
+func (s *RawAccount) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("address")
 		e.Str(s.Address)
 	}
 	{
-
 		e.FieldStart("balance")
 		e.Int64(s.Balance)
 	}
@@ -16404,17 +15910,14 @@ func (s RawAccount) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		e.FieldStart("last_transaction_lt")
 		e.Int64(s.LastTransactionLt)
 	}
 	{
-
 		e.FieldStart("status")
 		e.Str(s.Status)
 	}
 	{
-
 		e.FieldStart("storage")
 		s.Storage.Encode(e)
 	}
@@ -16572,7 +16075,7 @@ func (s *RawAccount) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s RawAccount) MarshalJSON() ([]byte, error) {
+func (s *RawAccount) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -16641,21 +16144,19 @@ func (s *RawAccountExtraBalance) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s RecoverStakeAction) Encode(e *jx.Encoder) {
+func (s *RecoverStakeAction) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s RecoverStakeAction) encodeFields(e *jx.Encoder) {
+func (s *RecoverStakeAction) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("amount")
 		e.Int64(s.Amount)
 	}
 	{
-
 		e.FieldStart("staker")
 		s.Staker.Encode(e)
 	}
@@ -16741,7 +16242,7 @@ func (s *RecoverStakeAction) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s RecoverStakeAction) MarshalJSON() ([]byte, error) {
+func (s *RecoverStakeAction) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -16754,21 +16255,19 @@ func (s *RecoverStakeAction) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s Refund) Encode(e *jx.Encoder) {
+func (s *Refund) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s Refund) encodeFields(e *jx.Encoder) {
+func (s *Refund) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("type")
 		s.Type.Encode(e)
 	}
 	{
-
 		e.FieldStart("origin")
 		e.Str(s.Origin)
 	}
@@ -16854,7 +16353,7 @@ func (s *Refund) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Refund) MarshalJSON() ([]byte, error) {
+func (s *Refund) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -16909,26 +16408,23 @@ func (s *RefundType) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s Risk) Encode(e *jx.Encoder) {
+func (s *Risk) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s Risk) encodeFields(e *jx.Encoder) {
+func (s *Risk) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("transfer_all_remaining_balance")
 		e.Bool(s.TransferAllRemainingBalance)
 	}
 	{
-
 		e.FieldStart("ton")
 		e.Int64(s.Ton)
 	}
 	{
-
 		e.FieldStart("jettons")
 		e.ArrStart()
 		for _, elem := range s.Jettons {
@@ -16937,7 +16433,6 @@ func (s Risk) encodeFields(e *jx.Encoder) {
 		e.ArrEnd()
 	}
 	{
-
 		e.FieldStart("nfts")
 		e.ArrStart()
 		for _, elem := range s.Nfts {
@@ -17067,7 +16562,7 @@ func (s *Risk) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Risk) MarshalJSON() ([]byte, error) {
+func (s *Risk) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -17080,21 +16575,19 @@ func (s *Risk) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s Sale) Encode(e *jx.Encoder) {
+func (s *Sale) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s Sale) encodeFields(e *jx.Encoder) {
+func (s *Sale) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("address")
 		e.Str(s.Address)
 	}
 	{
-
 		e.FieldStart("market")
 		s.Market.Encode(e)
 	}
@@ -17105,7 +16598,6 @@ func (s Sale) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		e.FieldStart("price")
 		s.Price.Encode(e)
 	}
@@ -17213,7 +16705,7 @@ func (s *Sale) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Sale) MarshalJSON() ([]byte, error) {
+func (s *Sale) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -17226,16 +16718,15 @@ func (s *Sale) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s SendMessageLiteServerOK) Encode(e *jx.Encoder) {
+func (s *SendMessageLiteServerOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s SendMessageLiteServerOK) encodeFields(e *jx.Encoder) {
+func (s *SendMessageLiteServerOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("code")
 		e.UInt32(s.Code)
 	}
@@ -17310,7 +16801,7 @@ func (s *SendMessageLiteServerOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s SendMessageLiteServerOK) MarshalJSON() ([]byte, error) {
+func (s *SendMessageLiteServerOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -17323,16 +16814,15 @@ func (s *SendMessageLiteServerOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s SendMessageLiteServerReq) Encode(e *jx.Encoder) {
+func (s *SendMessageLiteServerReq) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s SendMessageLiteServerReq) encodeFields(e *jx.Encoder) {
+func (s *SendMessageLiteServerReq) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("body")
 		e.Str(s.Body)
 	}
@@ -17407,7 +16897,7 @@ func (s *SendMessageLiteServerReq) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s SendMessageLiteServerReq) MarshalJSON() ([]byte, error) {
+func (s *SendMessageLiteServerReq) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -17420,16 +16910,15 @@ func (s *SendMessageLiteServerReq) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s SendMessageReq) Encode(e *jx.Encoder) {
+func (s *SendMessageReq) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s SendMessageReq) encodeFields(e *jx.Encoder) {
+func (s *SendMessageReq) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("boc")
 		e.Str(s.Boc)
 	}
@@ -17504,7 +16993,7 @@ func (s *SendMessageReq) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s SendMessageReq) MarshalJSON() ([]byte, error) {
+func (s *SendMessageReq) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -17517,16 +17006,15 @@ func (s *SendMessageReq) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s Seqno) Encode(e *jx.Encoder) {
+func (s *Seqno) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s Seqno) encodeFields(e *jx.Encoder) {
+func (s *Seqno) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("seqno")
 		e.UInt32(s.Seqno)
 	}
@@ -17601,7 +17089,7 @@ func (s *Seqno) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Seqno) MarshalJSON() ([]byte, error) {
+func (s *Seqno) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -17614,31 +17102,27 @@ func (s *Seqno) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s SmartContractAction) Encode(e *jx.Encoder) {
+func (s *SmartContractAction) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s SmartContractAction) encodeFields(e *jx.Encoder) {
+func (s *SmartContractAction) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("executor")
 		s.Executor.Encode(e)
 	}
 	{
-
 		e.FieldStart("contract")
 		s.Contract.Encode(e)
 	}
 	{
-
 		e.FieldStart("ton_attached")
 		e.Int64(s.TonAttached)
 	}
 	{
-
 		e.FieldStart("operation")
 		e.Str(s.Operation)
 	}
@@ -17782,7 +17266,7 @@ func (s *SmartContractAction) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s SmartContractAction) MarshalJSON() ([]byte, error) {
+func (s *SmartContractAction) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -17795,16 +17279,15 @@ func (s *SmartContractAction) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s StakingPoolHistoryOK) Encode(e *jx.Encoder) {
+func (s *StakingPoolHistoryOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s StakingPoolHistoryOK) encodeFields(e *jx.Encoder) {
+func (s *StakingPoolHistoryOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("apy")
 		e.ArrStart()
 		for _, elem := range s.Apy {
@@ -17889,7 +17372,7 @@ func (s *StakingPoolHistoryOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s StakingPoolHistoryOK) MarshalJSON() ([]byte, error) {
+func (s *StakingPoolHistoryOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -17902,21 +17385,19 @@ func (s *StakingPoolHistoryOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s StakingPoolInfoOK) Encode(e *jx.Encoder) {
+func (s *StakingPoolInfoOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s StakingPoolInfoOK) encodeFields(e *jx.Encoder) {
+func (s *StakingPoolInfoOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("implementation")
 		s.Implementation.Encode(e)
 	}
 	{
-
 		e.FieldStart("pool")
 		s.Pool.Encode(e)
 	}
@@ -18000,7 +17481,7 @@ func (s *StakingPoolInfoOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s StakingPoolInfoOK) MarshalJSON() ([]byte, error) {
+func (s *StakingPoolInfoOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -18013,16 +17494,15 @@ func (s *StakingPoolInfoOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s StakingPoolsOK) Encode(e *jx.Encoder) {
+func (s *StakingPoolsOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s StakingPoolsOK) encodeFields(e *jx.Encoder) {
+func (s *StakingPoolsOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("pools")
 		e.ArrStart()
 		for _, elem := range s.Pools {
@@ -18031,7 +17511,6 @@ func (s StakingPoolsOK) encodeFields(e *jx.Encoder) {
 		e.ArrEnd()
 	}
 	{
-
 		e.FieldStart("implementations")
 		s.Implementations.Encode(e)
 	}
@@ -18123,7 +17602,7 @@ func (s *StakingPoolsOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s StakingPoolsOK) MarshalJSON() ([]byte, error) {
+func (s *StakingPoolsOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -18190,16 +17669,15 @@ func (s *StakingPoolsOKImplementations) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s StateInit) Encode(e *jx.Encoder) {
+func (s *StateInit) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s StateInit) encodeFields(e *jx.Encoder) {
+func (s *StateInit) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("boc")
 		e.Str(s.Boc)
 	}
@@ -18274,7 +17752,7 @@ func (s *StateInit) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s StateInit) MarshalJSON() ([]byte, error) {
+func (s *StateInit) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -18287,16 +17765,15 @@ func (s *StateInit) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s StoragePhase) Encode(e *jx.Encoder) {
+func (s *StoragePhase) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s StoragePhase) encodeFields(e *jx.Encoder) {
+func (s *StoragePhase) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("fees_collected")
 		e.Int64(s.FeesCollected)
 	}
@@ -18307,7 +17784,6 @@ func (s StoragePhase) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		e.FieldStart("status_change")
 		s.StatusChange.Encode(e)
 	}
@@ -18404,7 +17880,7 @@ func (s *StoragePhase) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s StoragePhase) MarshalJSON() ([]byte, error) {
+func (s *StoragePhase) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -18417,41 +17893,35 @@ func (s *StoragePhase) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s StorageProvider) Encode(e *jx.Encoder) {
+func (s *StorageProvider) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s StorageProvider) encodeFields(e *jx.Encoder) {
+func (s *StorageProvider) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("address")
 		e.Str(s.Address)
 	}
 	{
-
 		e.FieldStart("accept_new_contracts")
 		e.Bool(s.AcceptNewContracts)
 	}
 	{
-
 		e.FieldStart("rate_per_mb_day")
 		e.Int64(s.RatePerMBDay)
 	}
 	{
-
 		e.FieldStart("max_span")
 		e.Int64(s.MaxSpan)
 	}
 	{
-
 		e.FieldStart("minimal_file_size")
 		e.Int64(s.MinimalFileSize)
 	}
 	{
-
 		e.FieldStart("maximal_file_size")
 		e.Int64(s.MaximalFileSize)
 	}
@@ -18591,7 +18061,7 @@ func (s *StorageProvider) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s StorageProvider) MarshalJSON() ([]byte, error) {
+func (s *StorageProvider) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -18604,66 +18074,55 @@ func (s *StorageProvider) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s Subscription) Encode(e *jx.Encoder) {
+func (s *Subscription) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s Subscription) encodeFields(e *jx.Encoder) {
+func (s *Subscription) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("address")
 		e.Str(s.Address)
 	}
 	{
-
 		e.FieldStart("wallet_address")
 		e.Str(s.WalletAddress)
 	}
 	{
-
 		e.FieldStart("beneficiary_address")
 		e.Str(s.BeneficiaryAddress)
 	}
 	{
-
 		e.FieldStart("amount")
 		e.Int64(s.Amount)
 	}
 	{
-
 		e.FieldStart("period")
 		e.Int64(s.Period)
 	}
 	{
-
 		e.FieldStart("start_time")
 		e.Int64(s.StartTime)
 	}
 	{
-
 		e.FieldStart("timeout")
 		e.Int64(s.Timeout)
 	}
 	{
-
 		e.FieldStart("last_payment_time")
 		e.Int64(s.LastPaymentTime)
 	}
 	{
-
 		e.FieldStart("last_request_time")
 		e.Int64(s.LastRequestTime)
 	}
 	{
-
 		e.FieldStart("subscription_id")
 		e.Int64(s.SubscriptionID)
 	}
 	{
-
 		e.FieldStart("failed_attempts")
 		e.Int32(s.FailedAttempts)
 	}
@@ -18869,7 +18328,7 @@ func (s *Subscription) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Subscription) MarshalJSON() ([]byte, error) {
+func (s *Subscription) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -18882,36 +18341,31 @@ func (s *Subscription) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s SubscriptionAction) Encode(e *jx.Encoder) {
+func (s *SubscriptionAction) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s SubscriptionAction) encodeFields(e *jx.Encoder) {
+func (s *SubscriptionAction) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("subscriber")
 		s.Subscriber.Encode(e)
 	}
 	{
-
 		e.FieldStart("subscription")
 		e.Str(s.Subscription)
 	}
 	{
-
 		e.FieldStart("beneficiary")
 		s.Beneficiary.Encode(e)
 	}
 	{
-
 		e.FieldStart("amount")
 		e.Int64(s.Amount)
 	}
 	{
-
 		e.FieldStart("initial")
 		e.Bool(s.Initial)
 	}
@@ -19034,7 +18488,7 @@ func (s *SubscriptionAction) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s SubscriptionAction) MarshalJSON() ([]byte, error) {
+func (s *SubscriptionAction) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19047,16 +18501,15 @@ func (s *SubscriptionAction) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s Subscriptions) Encode(e *jx.Encoder) {
+func (s *Subscriptions) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s Subscriptions) encodeFields(e *jx.Encoder) {
+func (s *Subscriptions) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("subscriptions")
 		e.ArrStart()
 		for _, elem := range s.Subscriptions {
@@ -19141,7 +18594,7 @@ func (s *Subscriptions) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Subscriptions) MarshalJSON() ([]byte, error) {
+func (s *Subscriptions) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19154,16 +18607,15 @@ func (s *Subscriptions) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s TonConnectProofOK) Encode(e *jx.Encoder) {
+func (s *TonConnectProofOK) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s TonConnectProofOK) encodeFields(e *jx.Encoder) {
+func (s *TonConnectProofOK) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("token")
 		e.Str(s.Token)
 	}
@@ -19238,7 +18690,7 @@ func (s *TonConnectProofOK) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s TonConnectProofOK) MarshalJSON() ([]byte, error) {
+func (s *TonConnectProofOK) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19251,21 +18703,19 @@ func (s *TonConnectProofOK) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s TonConnectProofReq) Encode(e *jx.Encoder) {
+func (s *TonConnectProofReq) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s TonConnectProofReq) encodeFields(e *jx.Encoder) {
+func (s *TonConnectProofReq) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("address")
 		e.Str(s.Address)
 	}
 	{
-
 		e.FieldStart("proof")
 		s.Proof.Encode(e)
 	}
@@ -19351,7 +18801,7 @@ func (s *TonConnectProofReq) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s TonConnectProofReq) MarshalJSON() ([]byte, error) {
+func (s *TonConnectProofReq) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19364,31 +18814,27 @@ func (s *TonConnectProofReq) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s TonConnectProofReqProof) Encode(e *jx.Encoder) {
+func (s *TonConnectProofReqProof) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s TonConnectProofReqProof) encodeFields(e *jx.Encoder) {
+func (s *TonConnectProofReqProof) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("timestamp")
 		e.Int64(s.Timestamp)
 	}
 	{
-
 		e.FieldStart("domain")
 		s.Domain.Encode(e)
 	}
 	{
-
 		e.FieldStart("signature")
 		e.Str(s.Signature)
 	}
 	{
-
 		e.FieldStart("payload")
 		e.Str(s.Payload)
 	}
@@ -19517,7 +18963,7 @@ func (s *TonConnectProofReqProof) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s TonConnectProofReqProof) MarshalJSON() ([]byte, error) {
+func (s *TonConnectProofReqProof) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19530,14 +18976,14 @@ func (s *TonConnectProofReqProof) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s TonConnectProofReqProofDomain) Encode(e *jx.Encoder) {
+func (s *TonConnectProofReqProofDomain) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s TonConnectProofReqProofDomain) encodeFields(e *jx.Encoder) {
+func (s *TonConnectProofReqProofDomain) encodeFields(e *jx.Encoder) {
 	{
 		if s.LengthBytes.Set {
 			e.FieldStart("length_bytes")
@@ -19545,7 +18991,6 @@ func (s TonConnectProofReqProofDomain) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		e.FieldStart("value")
 		e.Str(s.Value)
 	}
@@ -19631,7 +19076,7 @@ func (s *TonConnectProofReqProofDomain) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s TonConnectProofReqProofDomain) MarshalJSON() ([]byte, error) {
+func (s *TonConnectProofReqProofDomain) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19644,26 +19089,23 @@ func (s *TonConnectProofReqProofDomain) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s TonTransferAction) Encode(e *jx.Encoder) {
+func (s *TonTransferAction) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s TonTransferAction) encodeFields(e *jx.Encoder) {
+func (s *TonTransferAction) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("sender")
 		s.Sender.Encode(e)
 	}
 	{
-
 		e.FieldStart("recipient")
 		s.Recipient.Encode(e)
 	}
 	{
-
 		e.FieldStart("amount")
 		e.Int64(s.Amount)
 	}
@@ -19811,7 +19253,7 @@ func (s *TonTransferAction) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s TonTransferAction) MarshalJSON() ([]byte, error) {
+func (s *TonTransferAction) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19824,21 +19266,19 @@ func (s *TonTransferAction) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s Trace) Encode(e *jx.Encoder) {
+func (s *Trace) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s Trace) encodeFields(e *jx.Encoder) {
+func (s *Trace) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("transaction")
 		s.Transaction.Encode(e)
 	}
 	{
-
 		e.FieldStart("interfaces")
 		e.ArrStart()
 		for _, elem := range s.Interfaces {
@@ -19964,7 +19404,7 @@ func (s *Trace) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Trace) MarshalJSON() ([]byte, error) {
+func (s *Trace) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19977,21 +19417,19 @@ func (s *Trace) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s TraceId) Encode(e *jx.Encoder) {
+func (s *TraceId) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s TraceId) encodeFields(e *jx.Encoder) {
+func (s *TraceId) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("id")
 		e.Str(s.ID)
 	}
 	{
-
 		e.FieldStart("utime")
 		e.Int64(s.Utime)
 	}
@@ -20079,7 +19517,7 @@ func (s *TraceId) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s TraceId) MarshalJSON() ([]byte, error) {
+func (s *TraceId) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -20092,16 +19530,15 @@ func (s *TraceId) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s TraceIds) Encode(e *jx.Encoder) {
+func (s *TraceIds) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s TraceIds) encodeFields(e *jx.Encoder) {
+func (s *TraceIds) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("traces")
 		e.ArrStart()
 		for _, elem := range s.Traces {
@@ -20186,7 +19623,7 @@ func (s *TraceIds) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s TraceIds) MarshalJSON() ([]byte, error) {
+func (s *TraceIds) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -20199,66 +19636,55 @@ func (s *TraceIds) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s Transaction) Encode(e *jx.Encoder) {
+func (s *Transaction) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s Transaction) encodeFields(e *jx.Encoder) {
+func (s *Transaction) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("hash")
 		e.Str(s.Hash)
 	}
 	{
-
 		e.FieldStart("lt")
 		e.Int64(s.Lt)
 	}
 	{
-
 		e.FieldStart("account")
 		s.Account.Encode(e)
 	}
 	{
-
 		e.FieldStart("success")
 		e.Bool(s.Success)
 	}
 	{
-
 		e.FieldStart("utime")
 		e.Int64(s.Utime)
 	}
 	{
-
 		e.FieldStart("orig_status")
 		s.OrigStatus.Encode(e)
 	}
 	{
-
 		e.FieldStart("end_status")
 		s.EndStatus.Encode(e)
 	}
 	{
-
 		e.FieldStart("total_fees")
 		e.Int64(s.TotalFees)
 	}
 	{
-
 		e.FieldStart("transaction_type")
 		s.TransactionType.Encode(e)
 	}
 	{
-
 		e.FieldStart("state_update_old")
 		e.Str(s.StateUpdateOld)
 	}
 	{
-
 		e.FieldStart("state_update_new")
 		e.Str(s.StateUpdateNew)
 	}
@@ -20269,7 +19695,6 @@ func (s Transaction) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		e.FieldStart("out_msgs")
 		e.ArrStart()
 		for _, elem := range s.OutMsgs {
@@ -20278,7 +19703,6 @@ func (s Transaction) encodeFields(e *jx.Encoder) {
 		e.ArrEnd()
 	}
 	{
-
 		e.FieldStart("block")
 		e.Str(s.Block)
 	}
@@ -20325,12 +19749,10 @@ func (s Transaction) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		e.FieldStart("aborted")
 		e.Bool(s.Aborted)
 	}
 	{
-
 		e.FieldStart("destroyed")
 		e.Bool(s.Destroyed)
 	}
@@ -20675,7 +20097,7 @@ func (s *Transaction) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Transaction) MarshalJSON() ([]byte, error) {
+func (s *Transaction) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -20738,16 +20160,15 @@ func (s *TransactionType) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s Transactions) Encode(e *jx.Encoder) {
+func (s *Transactions) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s Transactions) encodeFields(e *jx.Encoder) {
+func (s *Transactions) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("transactions")
 		e.ArrStart()
 		for _, elem := range s.Transactions {
@@ -20832,7 +20253,7 @@ func (s *Transactions) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Transactions) MarshalJSON() ([]byte, error) {
+func (s *Transactions) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -20845,16 +20266,15 @@ func (s *Transactions) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s TvmStackRecord) Encode(e *jx.Encoder) {
+func (s *TvmStackRecord) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s TvmStackRecord) encodeFields(e *jx.Encoder) {
+func (s *TvmStackRecord) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("type")
 		s.Type.Encode(e)
 	}
@@ -21006,7 +20426,7 @@ func (s *TvmStackRecord) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s TvmStackRecord) MarshalJSON() ([]byte, error) {
+func (s *TvmStackRecord) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -21065,26 +20485,23 @@ func (s *TvmStackRecordType) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s UnSubscriptionAction) Encode(e *jx.Encoder) {
+func (s *UnSubscriptionAction) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s UnSubscriptionAction) encodeFields(e *jx.Encoder) {
+func (s *UnSubscriptionAction) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("subscriber")
 		s.Subscriber.Encode(e)
 	}
 	{
-
 		e.FieldStart("subscription")
 		e.Str(s.Subscription)
 	}
 	{
-
 		e.FieldStart("beneficiary")
 		s.Beneficiary.Encode(e)
 	}
@@ -21181,7 +20598,7 @@ func (s *UnSubscriptionAction) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s UnSubscriptionAction) MarshalJSON() ([]byte, error) {
+func (s *UnSubscriptionAction) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -21194,113 +20611,15 @@ func (s *UnSubscriptionAction) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s UnauthorizedError) Encode(e *jx.Encoder) {
+func (s *Validator) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s UnauthorizedError) encodeFields(e *jx.Encoder) {
+func (s *Validator) encodeFields(e *jx.Encoder) {
 	{
-
-		e.FieldStart("error")
-		e.Str(s.Error)
-	}
-}
-
-var jsonFieldsNameOfUnauthorizedError = [1]string{
-	0: "error",
-}
-
-// Decode decodes UnauthorizedError from json.
-func (s *UnauthorizedError) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode UnauthorizedError to nil")
-	}
-	var requiredBitSet [1]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "error":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				v, err := d.Str()
-				s.Error = string(v)
-				if err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"error\"")
-			}
-		default:
-			return d.Skip()
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode UnauthorizedError")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
-		0b00000001,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfUnauthorizedError) {
-					name = jsonFieldsNameOfUnauthorizedError[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s UnauthorizedError) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *UnauthorizedError) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s Validator) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s Validator) encodeFields(e *jx.Encoder) {
-	{
-
 		e.FieldStart("address")
 		e.Str(s.Address)
 	}
@@ -21375,7 +20694,7 @@ func (s *Validator) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Validator) MarshalJSON() ([]byte, error) {
+func (s *Validator) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -21388,16 +20707,15 @@ func (s *Validator) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s Validators) Encode(e *jx.Encoder) {
+func (s *Validators) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s Validators) encodeFields(e *jx.Encoder) {
+func (s *Validators) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("validators")
 		e.ArrStart()
 		for _, elem := range s.Validators {
@@ -21482,7 +20800,7 @@ func (s *Validators) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s Validators) MarshalJSON() ([]byte, error) {
+func (s *Validators) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -21495,31 +20813,27 @@ func (s *Validators) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s ValidatorsSet) Encode(e *jx.Encoder) {
+func (s *ValidatorsSet) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s ValidatorsSet) encodeFields(e *jx.Encoder) {
+func (s *ValidatorsSet) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("utime_since")
 		e.Int(s.UtimeSince)
 	}
 	{
-
 		e.FieldStart("utime_until")
 		e.Int(s.UtimeUntil)
 	}
 	{
-
 		e.FieldStart("total")
 		e.Int(s.Total)
 	}
 	{
-
 		e.FieldStart("main")
 		e.Int(s.Main)
 	}
@@ -21530,7 +20844,6 @@ func (s ValidatorsSet) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-
 		e.FieldStart("list")
 		e.ArrStart()
 		for _, elem := range s.List {
@@ -21678,7 +20991,7 @@ func (s *ValidatorsSet) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s ValidatorsSet) MarshalJSON() ([]byte, error) {
+func (s *ValidatorsSet) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -21691,16 +21004,15 @@ func (s *ValidatorsSet) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s ValidatorsSetListItem) Encode(e *jx.Encoder) {
+func (s *ValidatorsSetListItem) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s ValidatorsSetListItem) encodeFields(e *jx.Encoder) {
+func (s *ValidatorsSetListItem) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("public_key")
 		e.Str(s.PublicKey)
 	}
@@ -21775,7 +21087,7 @@ func (s *ValidatorsSetListItem) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s ValidatorsSetListItem) MarshalJSON() ([]byte, error) {
+func (s *ValidatorsSetListItem) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -21788,26 +21100,23 @@ func (s *ValidatorsSetListItem) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s ValueFlow) Encode(e *jx.Encoder) {
+func (s *ValueFlow) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s ValueFlow) encodeFields(e *jx.Encoder) {
+func (s *ValueFlow) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("account")
 		s.Account.Encode(e)
 	}
 	{
-
 		e.FieldStart("ton")
 		e.Int64(s.Ton)
 	}
 	{
-
 		e.FieldStart("fees")
 		e.Int64(s.Fees)
 	}
@@ -21934,7 +21243,7 @@ func (s *ValueFlow) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s ValueFlow) MarshalJSON() ([]byte, error) {
+func (s *ValueFlow) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -21947,21 +21256,19 @@ func (s *ValueFlow) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s ValueFlowJettonsItem) Encode(e *jx.Encoder) {
+func (s *ValueFlowJettonsItem) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s ValueFlowJettonsItem) encodeFields(e *jx.Encoder) {
+func (s *ValueFlowJettonsItem) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("account")
 		s.Account.Encode(e)
 	}
 	{
-
 		e.FieldStart("quantity")
 		e.Int64(s.Quantity)
 	}
@@ -22047,7 +21354,7 @@ func (s *ValueFlowJettonsItem) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s ValueFlowJettonsItem) MarshalJSON() ([]byte, error) {
+func (s *ValueFlowJettonsItem) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -22060,36 +21367,31 @@ func (s *ValueFlowJettonsItem) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s WalletDNS) Encode(e *jx.Encoder) {
+func (s *WalletDNS) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
 	e.ObjEnd()
 }
 
 // encodeFields encodes fields.
-func (s WalletDNS) encodeFields(e *jx.Encoder) {
+func (s *WalletDNS) encodeFields(e *jx.Encoder) {
 	{
-
 		e.FieldStart("address")
 		e.Str(s.Address)
 	}
 	{
-
 		e.FieldStart("is_wallet")
 		e.Bool(s.IsWallet)
 	}
 	{
-
 		e.FieldStart("has_method_pubkey")
 		e.Bool(s.HasMethodPubkey)
 	}
 	{
-
 		e.FieldStart("has_method_seqno")
 		e.Bool(s.HasMethodSeqno)
 	}
 	{
-
 		e.FieldStart("names")
 		e.ArrStart()
 		for _, elem := range s.Names {
@@ -22228,7 +21530,7 @@ func (s *WalletDNS) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s WalletDNS) MarshalJSON() ([]byte, error) {
+func (s *WalletDNS) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
